@@ -1,0 +1,2791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<meta name="theme-color" content="#4a7c59"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Sanctuary"/>
+<meta name="description" content="Your peaceful daily companion for faith, habits, and wellness — Created by Emma-Lee Hendricks"/>
+<!-- ================================================================
+     THE SANCTUARY — Original Concept, Design & Code
+     Created by: Emma-Lee Hendricks
+     © 2025 Emma-Lee Hendricks. All rights reserved.
+     This application, its design, layout, features, and source code
+     are the intellectual property of Emma-Lee Hendricks.
+     Unauthorised copying, redistribution, modification, resale, or
+     claiming of this work as your own is strictly prohibited.
+     This watermark is embedded in multiple layers throughout the code.
+     ================================================================ -->
+<meta name="author" content="Emma-Lee Hendricks"/>
+<meta name="copyright" content="© 2025 Emma-Lee Hendricks. All rights reserved."/>
+<meta name="creator" content="Emma-Lee Hendricks — Original Creator of The Sanctuary App"/>
+<meta name="ownership" content="The Sanctuary App — Created by Emma-Lee Hendricks. Unauthorised use prohibited."/>
+<meta name="application-name" content="The Sanctuary by Emma-Lee Hendricks"/>
+<title>The Sanctuary 🌿 — by Emma-Lee Hendricks</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap"/>
+
+
+<style>
+/* ============================================================
+   THE SANCTUARY v2 — Full Green Cottagecore Theme
+   Original Concept & Design by: Emma-Lee Hendricks
+   © 2025 Emma-Lee Hendricks. All rights reserved.
+   Unauthorised reproduction or redistribution is prohibited.
+   ============================================================ */
+:root {
+  --sage:#7a9e7e; --sage-light:#a8c5a0; --sage-pale:#d4e6d4;
+  --forest:#4a7c59; --forest-deep:#2d5a3d; --moss:#6b8f71;
+  --mint:#c8dfc8; --fern:#5c8a6a; --leaf:#8ab890;
+  --cream:#f5f2ec; --parchment:#ede8df; --linen:#e8e2d9;
+  --bark:#8a7560; --soil:#5c4a3a;
+  --gold:#c9a84c; --blush:#d4a59a;
+  --bg:var(--cream); --surface:#ffffff; --surface2:var(--parchment);
+  --text:#3a3a2e; --text-soft:#6b6b5a; --text-muted:#9a9a88;
+  --border:rgba(122,158,126,0.25); --shadow:rgba(74,124,89,0.12);
+  --glow:rgba(168,197,160,0.35);
+  --font-serif:'Playfair Display',Georgia,serif;
+  --font-sans:'Lato',sans-serif;
+  --r-sm:10px; --r-md:18px; --r-lg:26px; --r-xl:38px;
+  --ease:cubic-bezier(0.34,1.56,0.64,1);
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+}
+.night-mode {
+  --bg:#1e2820; --surface:#253228; --surface2:#1a2320;
+  --text:#e8f0e4; --text-soft:#a8c4a0; --text-muted:#6e8c72;
+  --border:rgba(122,158,126,0.18); --shadow:rgba(0,0,0,0.35);
+  --sage-pale:#2a3c2d; --mint:#1e2e20; --linen:#1a2620; --parchment:#1e2a20;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-weight:300;
+  line-height:1.6;min-height:100vh;overflow-x:hidden;transition:background .5s,color .5s}
+body::before{content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0}
+
+/* LEAVES */
+.leaves-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.leaf-float{position:absolute;opacity:.12;animation:floatLeaf linear infinite;font-size:1.5rem}
+@keyframes floatLeaf{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:.15}90%{opacity:.10}100%{transform:translateY(-120px) rotate(360deg);opacity:0}}
+
+/* LAYOUT */
+#app{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:90px}
+
+/* TOP BAR */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;
+  position:sticky;top:0;z-index:100;background:var(--bg);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border)}
+.topbar-brand{display:flex;align-items:center;gap:10px}
+.topbar-brand h1{font-family:var(--font-serif);font-size:1.3rem;font-weight:600;color:var(--forest-deep)}
+.brand-leaf{font-size:1.4rem;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.topbar-actions{display:flex;gap:8px}
+.icon-btn{width:38px;height:38px;border:none;background:var(--sage-pale);border-radius:50%;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  transition:all .2s;color:var(--forest)}
+.icon-btn:hover{background:var(--sage-light);transform:scale(1.05)}
+
+/* USER SWITCHER in topbar */
+.user-pill{display:flex;align-items:center;gap:6px;padding:5px 10px;background:var(--sage-pale);
+  border-radius:99px;cursor:pointer;border:none;font-family:var(--font-sans);font-size:0.78rem;
+  color:var(--forest-deep);font-weight:700;transition:all .2s}
+.user-pill:hover{background:var(--mint)}
+.user-avatar{width:22px;height:22px;border-radius:50%;background:var(--forest);color:white;
+  display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:480px;background:var(--surface);border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;padding:6px 0 env(safe-area-inset-bottom,6px);
+  z-index:100;box-shadow:0 -4px 20px var(--shadow)}
+.nav-btn{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;
+  cursor:pointer;padding:5px 8px;border-radius:var(--r-md);transition:all .2s;color:var(--text-muted);
+  font-family:var(--font-sans);min-width:46px}
+.nav-btn .nav-icon{font-size:1.2rem;transition:transform .25s var(--ease)}
+.nav-btn span:last-child{font-size:0.55rem;letter-spacing:.05em;text-transform:uppercase;font-weight:700}
+.nav-btn.active{color:var(--forest)}
+.nav-btn.active .nav-icon{transform:scale(1.15)}
+
+/* SCREENS */
+.screen{display:none;padding:16px 14px;animation:fadeIn .4s var(--ease-out)}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS */
+.card{background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--border);
+  box-shadow:0 3px 18px var(--shadow);overflow:hidden;margin-bottom:14px;transition:box-shadow .3s}
+.card:hover{box-shadow:0 6px 28px var(--shadow)}
+.card-header{display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px 8px;border-bottom:1px solid var(--border)}
+.card-title{font-family:var(--font-serif);font-size:1rem;color:var(--forest-deep);
+  display:flex;align-items:center;gap:8px}
+.card-body{padding:14px 16px}
+
+/* SECTION HEADS */
+.section-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.section-head h2{font-family:var(--font-serif);font-size:1.35rem;color:var(--forest-deep);font-style:italic}
+.section-head .divider{flex:1;height:1px;background:linear-gradient(to right,var(--sage-pale),transparent)}
+
+/* PROGRESS */
+.progress-track{background:var(--sage-pale);border-radius:99px;overflow:hidden;height:8px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--sage),var(--forest));
+  border-radius:99px;transition:width .8s var(--ease-out);position:relative}
+.progress-fill::after{content:'';position:absolute;right:0;top:0;bottom:0;width:12px;
+  background:rgba(255,255,255,.5);border-radius:50%;animation:shimmer 2s ease-in-out infinite}
+@keyframes shimmer{0%,100%{opacity:0}50%{opacity:1}}
+.progress-ring{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--sage-pale);stroke-width:6}
+.ring-fill{fill:none;stroke:var(--forest);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset 1s var(--ease-out)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:var(--r-xl);
+  border:none;cursor:pointer;font-family:var(--font-sans);font-size:.88rem;font-weight:700;
+  letter-spacing:.04em;transition:all .22s var(--ease)}
+.btn-primary{background:linear-gradient(135deg,var(--forest),var(--sage));color:#fff;
+  box-shadow:0 4px 14px rgba(74,124,89,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 7px 20px rgba(74,124,89,.45)}
+.btn-ghost{background:var(--sage-pale);color:var(--forest-deep)}
+.btn-ghost:hover{background:var(--mint)}
+.btn-danger{background:#fde8e8;color:#a33a3a}
+.btn-sm{padding:6px 14px;font-size:.78rem}
+.btn-full{width:100%;justify-content:center}
+
+/* CHECKBOXES */
+.check-item{display:flex;align-items:center;gap:12px;padding:10px 0;
+  border-bottom:1px solid var(--border);cursor:pointer;transition:all .2s}
+.check-item:last-child{border-bottom:none}
+.check-box{width:26px;height:26px;border-radius:50%;border:2px solid var(--sage);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:all .25s var(--ease);background:transparent}
+.check-item.done .check-box{background:linear-gradient(135deg,var(--forest),var(--sage));border-color:transparent}
+.check-box::after{content:'✓';color:white;font-size:.8rem;font-weight:700;
+  opacity:0;transform:scale(0);transition:all .2s var(--ease)}
+.check-item.done .check-box::after{opacity:1;transform:scale(1)}
+.check-item.done .check-label{text-decoration:line-through;color:var(--text-muted)}
+.check-label{flex:1;font-size:.92rem}
+
+/* INPUTS */
+input[type="text"],input[type="number"],input[type="time"],input[type="date"],
+input[type="email"],input[type="password"],textarea,select{
+  width:100%;padding:10px 14px;border-radius:var(--r-md);border:1.5px solid var(--border);
+  background:var(--surface2);color:var(--text);font-family:var(--font-sans);
+  font-size:.9rem;transition:border-color .2s,box-shadow .2s;outline:none;-webkit-appearance:none}
+input:focus,textarea:focus,select:focus{border-color:var(--sage);box-shadow:0 0 0 3px var(--glow)}
+textarea{resize:vertical;min-height:80px}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;margin-bottom:5px;font-size:.8rem;font-weight:700;
+  color:var(--text-soft);text-transform:uppercase;letter-spacing:.06em}
+
+/* PILLS */
+.pill{display:inline-flex;align-items:center;padding:3px 12px;border-radius:99px;
+  font-size:.75rem;font-weight:700;letter-spacing:.05em}
+.pill-green{background:var(--sage-pale);color:var(--forest)}
+.pill-gold{background:#fdf3dc;color:#8a6a10}
+.pill-forest{background:var(--forest);color:white}
+
+/* STREAK */
+.streak-badge{display:flex;flex-direction:column;align-items:center;gap:2px}
+.streak-flame{font-size:1.5rem;animation:flicker 1.5s ease-in-out infinite}
+@keyframes flicker{0%,100%{transform:scale(1)}50%{transform:scale(1.1) rotate(5deg)}}
+.streak-num{font-family:var(--font-serif);font-size:1.2rem;font-weight:600;color:var(--forest)}
+.streak-label{font-size:.65rem;color:var(--text-muted);text-transform:uppercase}
+
+/* VERSE OF THE DAY */
+.votd-card{background:linear-gradient(135deg,var(--forest-deep),var(--forest));color:white;
+  border-radius:var(--r-lg);padding:20px 18px;margin-bottom:14px;position:relative;overflow:hidden}
+.votd-card::before{content:'"';position:absolute;top:-10px;left:10px;font-size:8rem;
+  font-family:var(--font-serif);opacity:.08;line-height:1}
+.votd-text{font-family:var(--font-serif);font-style:italic;font-size:.95rem;
+  line-height:1.7;margin-bottom:10px;position:relative}
+.votd-ref{font-size:.78rem;opacity:.8;text-align:right;font-weight:700;letter-spacing:.05em}
+
+/* TIMERS */
+.timer-display{font-family:var(--font-serif);font-size:4rem;font-weight:400;
+  color:var(--forest-deep);text-align:center;letter-spacing:.02em;line-height:1}
+.timer-circle{position:relative;display:flex;align-items:center;justify-content:center;
+  margin:16px auto;width:200px;height:200px}
+.timer-circle svg{position:absolute;top:0;left:0}
+.timer-circle .timer-inner{position:relative;z-index:1;text-align:center}
+.timer-label-sm{font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.timer-controls{display:flex;gap:8px;justify-content:center;margin-top:14px}
+
+/* BREATHING */
+.breath-circle{width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,var(--sage-light),var(--forest));
+  margin:16px auto;display:flex;align-items:center;justify-content:center;
+  color:white;font-family:var(--font-serif);font-size:1rem;font-style:italic;
+  transition:transform 4s cubic-bezier(.45,.05,.55,.95);box-shadow:0 0 0 0 var(--glow)}
+.breath-circle.inhale{transform:scale(1.6);box-shadow:0 0 40px 20px var(--glow)}
+.breath-circle.hold{transform:scale(1.6)}
+.breath-circle.exhale{transform:scale(1);box-shadow:0 0 0 0 transparent}
+
+/* SLEEP */
+.sleep-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.sleep-bar-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
+.sleep-bar-bg{width:100%;background:var(--sage-pale);border-radius:6px;height:80px;position:relative;overflow:hidden}
+.sleep-bar-fill{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,var(--forest),var(--sage-light));
+  border-radius:6px;transition:height .8s var(--ease-out)}
+.sleep-day-label{font-size:.62rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+.sleep-hours-label{font-size:.68rem;color:var(--forest);font-weight:700}
+
+/* BIBLE */
+.testament-title{font-family:var(--font-serif);font-size:1rem;font-style:italic;
+  color:var(--forest);margin:12px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+.books-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
+.book-btn{background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--r-md);
+  padding:8px 6px;cursor:pointer;font-family:var(--font-sans);font-size:.72rem;color:var(--text-soft);
+  text-align:center;transition:all .2s;line-height:1.3}
+.book-btn:hover{border-color:var(--sage);background:var(--sage-pale)}
+.book-btn.started{border-color:var(--sage);background:var(--mint);color:var(--forest)}
+.book-btn.complete{background:var(--forest);color:white;border-color:var(--forest);font-weight:700}
+.book-btn .book-prog{display:block;font-size:.6rem;margin-top:2px;opacity:.8}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(30,40,32,.65);backdrop-filter:blur(4px);
+  z-index:200;display:flex;align-items:flex-end;justify-content:center;animation:overlayIn .25s ease}
+.modal-overlay.hidden{display:none}
+@keyframes overlayIn{from{opacity:0}to{opacity:1}}
+.modal-sheet{background:var(--surface);border-radius:var(--r-lg) var(--r-lg) 0 0;
+  padding:22px 18px env(safe-area-inset-bottom,22px);width:100%;max-width:480px;
+  max-height:90vh;overflow-y:auto;animation:sheetUp .35s var(--ease-out)}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:40px;height:4px;background:var(--border);border-radius:99px;margin:0 auto 16px}
+.modal-title{font-family:var(--font-serif);font-size:1.2rem;margin-bottom:14px;color:var(--forest-deep)}
+
+/* TOAST */
+.toast-container{position:fixed;top:70px;left:50%;transform:translateX(-50%);
+  z-index:300;width:calc(100% - 32px);max-width:450px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--forest-deep);color:white;border-radius:var(--r-md);padding:12px 18px;
+  display:flex;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.2);
+  animation:toastIn .4s var(--ease-out),toastOut .4s var(--ease-out) 3s forwards;pointer-events:all;font-size:.88rem}
+@keyframes toastIn{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes toastOut{from{opacity:1}to{opacity:0;transform:translateY(-20px)}}
+
+/* CELEBRATION */
+.celebrate-overlay{position:fixed;inset:0;pointer-events:none;z-index:500;overflow:hidden}
+.confetti-piece{position:absolute;width:10px;height:10px;border-radius:2px;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* SPARKLE */
+.sparkle{position:fixed;pointer-events:none;z-index:999;animation:sparklePop .7s var(--ease) forwards}
+@keyframes sparklePop{0%{transform:scale(0) rotate(0deg);opacity:1}60%{transform:scale(1.5) rotate(180deg);opacity:.8}100%{transform:scale(0) rotate(360deg);opacity:0}}
+
+/* JOURNAL */
+.prompt-card{background:linear-gradient(135deg,var(--sage-pale),var(--mint));border-radius:var(--r-lg);
+  padding:18px;margin-bottom:12px;border-left:4px solid var(--sage)}
+.prompt-category{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--forest);margin-bottom:6px}
+.prompt-text{font-family:var(--font-serif);font-style:italic;font-size:1rem;color:var(--forest-deep);line-height:1.6}
+
+/* HABITS */
+.habit-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.habit-item:last-child{border-bottom:none}
+.habit-info{flex:1}
+.habit-name{font-size:.9rem;font-weight:700;margin-bottom:2px}
+.habit-meta{font-size:.72rem;color:var(--text-muted)}
+.habit-check-btn{width:36px;height:36px;border-radius:50%;border:2.5px solid var(--sage);
+  background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;transition:all .25s var(--ease);flex-shrink:0}
+.habit-check-btn.done{background:linear-gradient(135deg,var(--forest),var(--sage));border-color:transparent;color:white}
+
+/* CHALLENGE CARD */
+.challenge-card{border-radius:var(--r-lg);overflow:hidden;border:1.5px solid var(--border);margin-bottom:12px;background:var(--surface)}
+.challenge-header{background:linear-gradient(135deg,var(--forest-deep),var(--forest));color:white;
+  padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start}
+.challenge-name{font-family:var(--font-serif);font-size:1rem}
+.challenge-days{font-size:.72rem;opacity:.8;margin-top:2px}
+.challenge-body{padding:14px 16px}
+
+/* TABS */
+.tab-row{display:flex;gap:4px;padding:4px;background:var(--sage-pale);border-radius:var(--r-xl);margin-bottom:14px}
+.tab-btn{flex:1;padding:7px;border:none;background:transparent;border-radius:var(--r-xl);
+  font-size:.73rem;font-weight:700;font-family:var(--font-sans);cursor:pointer;transition:all .22s;
+  color:var(--text-soft);text-transform:uppercase;letter-spacing:.04em}
+.tab-btn.active{background:var(--surface);color:var(--forest);box-shadow:0 2px 8px var(--shadow)}
+
+/* DASHBOARD GREETING */
+.greeting-section{text-align:center;padding:16px 0 12px}
+.greeting-sub{font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.greeting-main{font-family:var(--font-serif);font-size:1.7rem;font-style:italic;color:var(--forest-deep);margin-bottom:4px}
+.greeting-date{font-size:.8rem;color:var(--text-soft)}
+
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat-mini{background:var(--surface);border-radius:var(--r-md);padding:12px 8px;text-align:center;
+  border:1px solid var(--border);box-shadow:0 2px 8px var(--shadow)}
+.stat-mini .stat-icon{font-size:1.2rem;margin-bottom:3px}
+.stat-mini .stat-value{font-family:var(--font-serif);font-size:1.2rem;color:var(--forest-deep);font-weight:600}
+.stat-mini .stat-name{font-size:.62rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+
+/* ROUTINE */
+.routine-section{margin-bottom:12px}
+.routine-period{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.period-icon{font-size:1.1rem}
+.period-name{font-family:var(--font-serif);font-size:.95rem;font-style:italic;color:var(--forest)}
+
+/* AUTH */
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;padding:30px 20px;text-align:center}
+.auth-logo{font-size:3.5rem;margin-bottom:8px;animation:sway 4s ease-in-out infinite}
+.auth-title{font-family:var(--font-serif);font-size:1.9rem;color:var(--forest-deep);margin-bottom:4px}
+.auth-sub{color:var(--text-muted);font-size:.85rem;margin-bottom:24px}
+.auth-card{width:100%;max-width:380px;background:var(--surface);border-radius:var(--r-lg);
+  padding:24px 20px;box-shadow:0 8px 32px var(--shadow);border:1px solid var(--border)}
+.auth-tabs{display:flex;margin-bottom:18px;border-radius:var(--r-xl);overflow:hidden;border:1.5px solid var(--border)}
+.auth-tab{flex:1;padding:10px;border:none;background:transparent;font-family:var(--font-sans);
+  font-size:.85rem;font-weight:700;cursor:pointer;transition:all .2s;color:var(--text-soft)}
+.auth-tab.active{background:var(--forest);color:white}
+
+/* USER SWITCHER SCREEN */
+.users-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.user-card{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--surface2);
+  border-radius:var(--r-lg);border:1.5px solid var(--border);cursor:pointer;transition:all .2s}
+.user-card:hover{border-color:var(--sage);background:var(--mint)}
+.user-card-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--forest),var(--sage));
+  color:white;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;flex-shrink:0}
+.user-card-info{flex:1}
+.user-card-name{font-family:var(--font-serif);font-size:1rem;color:var(--forest-deep)}
+.user-card-email{font-size:.75rem;color:var(--text-muted)}
+.user-card-pin{font-size:.7rem;color:var(--sage);margin-top:2px}
+
+/* PIN PAD */
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:220px;margin:16px auto}
+.pin-btn{padding:16px;border:1.5px solid var(--border);border-radius:var(--r-md);background:var(--surface2);
+  cursor:pointer;font-family:var(--font-serif);font-size:1.3rem;font-weight:600;color:var(--forest-deep);
+  transition:all .2s;text-align:center}
+.pin-btn:hover{background:var(--sage-pale);border-color:var(--sage)}
+.pin-dots{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.pin-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--sage);transition:all .2s}
+.pin-dot.filled{background:var(--forest);border-color:var(--forest)}
+
+/* HAIR TRACKER */
+.hair-entry{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+.hair-entry:last-child{border-bottom:none}
+.hair-date{font-size:.7rem;color:var(--text-muted);min-width:50px}
+.hair-content{flex:1}
+.hair-field{display:inline-block;background:var(--sage-pale);border-radius:6px;
+  padding:2px 8px;font-size:.72rem;color:var(--forest);margin:2px 3px 2px 0;font-weight:700}
+.hair-note{font-size:.82rem;color:var(--text-soft);margin-top:4px;font-style:italic}
+
+/* GOALS */
+.goal-item{padding:12px 0;border-bottom:1px solid var(--border)}
+.goal-item:last-child{border-bottom:none}
+.goal-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.goal-icon{font-size:1.2rem}
+.goal-name{font-weight:700;font-size:.92rem;flex:1}
+.goal-deadline{font-size:.72rem;color:var(--text-muted)}
+.goal-desc{font-size:.82rem;color:var(--text-soft);margin-bottom:6px}
+.goal-steps{margin-left:16px}
+.goal-step{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:.8rem;cursor:pointer}
+.goal-step-check{width:18px;height:18px;border-radius:50%;border:2px solid var(--sage);
+  display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;transition:all .2s}
+.goal-step-check.done{background:var(--forest);border-color:var(--forest);color:white}
+
+/* CLEANING */
+.cleaning-area{margin-bottom:16px}
+.cleaning-area-name{font-family:var(--font-serif);font-size:.95rem;font-style:italic;
+  color:var(--forest);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.cleaning-freq{font-size:.7rem;color:var(--text-muted);background:var(--sage-pale);
+  padding:2px 8px;border-radius:99px}
+
+/* PLAN ITEM */
+.plan-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.plan-item:last-child{border-bottom:none}
+.plan-day{width:34px;height:34px;border-radius:50%;background:var(--sage-pale);color:var(--forest);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.78rem;flex-shrink:0}
+.plan-day.done{background:var(--forest);color:white}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--sage-pale);border-radius:99px}
+
+/* UTILITY */
+.text-center{text-align:center}.text-sm{font-size:.82rem}.text-muted{color:var(--text-muted)}
+.text-forest{color:var(--forest)}.mt-1{margin-top:6px}.mt-2{margin-top:12px}.mt-3{margin-top:20px}
+.mb-1{margin-bottom:6px}.mb-2{margin-bottom:12px}.flex{display:flex}.items-center{align-items:center}
+.justify-between{justify-content:space-between}.gap-1{gap:6px}.gap-2{gap:12px}.hidden{display:none!important}
+.w-full{width:100%}
+
+@media(max-width:380px){.timer-display{font-size:3.2rem}.books-grid{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- Ownership: Created by Emma-Lee Hendricks © 2025. All rights reserved. The Sanctuary App. -->
+<div id="_sanctuary_wm"
+  data-creator="Emma-Lee Hendricks"
+  data-app="The Sanctuary"
+  data-year="2025"
+  data-rights="All rights reserved"
+  data-notice="Original concept and design by Emma-Lee Hendricks. Unauthorised use prohibited."
+  style="display:none"
+  aria-hidden="true">
+</div>
+<div class="leaves-bg" id="leaves-bg"></div>
+<div class="toast-container" id="toast-container"></div>
+<div class="celebrate-overlay" id="celebrate-overlay"></div>
+
+<!-- ===== USER SELECTION SCREEN ===== -->
+<div id="user-select-screen">
+  <div class="auth-wrap">
+    <div class="auth-logo">🌿</div>
+    <h1 class="auth-title">The Sanctuary</h1>
+    <p class="auth-sub">Choose your profile or create a new one</p>
+    <div style="width:100%;max-width:400px">
+      <div class="users-list" id="users-list"></div>
+      <button class="btn btn-primary btn-full" onclick="showCreateAccount()">+ Create New Account</button>
+    </div>
+    <p style="margin-top:20px;font-size:0.7rem;color:var(--text-muted);opacity:0.7;font-style:italic">
+      Created by Emma-Lee Hendricks &copy; 2025
+    </p>
+  </div>
+</div>
+
+<!-- ===== PIN SCREEN ===== -->
+<div id="pin-screen" class="hidden">
+  <div class="auth-wrap">
+    <div class="auth-logo">🔐</div>
+    <h1 class="auth-title" id="pin-user-name">Welcome back</h1>
+    <p class="auth-sub">Enter your app PIN to continue</p>
+    <div style="width:100%;max-width:320px">
+      <div class="pin-dots" id="pin-dots">
+        <div class="pin-dot"></div><div class="pin-dot"></div>
+        <div class="pin-dot"></div><div class="pin-dot"></div>
+      </div>
+      <div class="pin-pad" id="pin-pad"></div>
+      <div id="pin-err" class="text-sm text-center mt-2" style="color:#a33a3a"></div>
+      <button class="btn btn-ghost btn-sm btn-full mt-2" onclick="showUserSelect()">← Back</button>
+      <button class="btn btn-ghost btn-sm btn-full mt-1" id="reset-pw-btn" style="font-size:.75rem;opacity:.7;display:none" onclick="sendPasswordReset()">Forgot PIN? Reset via email →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CREATE ACCOUNT SCREEN ===== -->
+<div id="create-account-screen" class="hidden">
+  <div class="auth-wrap">
+    <div class="auth-logo">🌱</div>
+    <h1 class="auth-title">Create Account</h1>
+    <p class="auth-sub">Begin your peaceful journey</p>
+    <div class="auth-card" style="max-width:400px">
+      <div class="form-group"><label>Your Name</label><input type="text" id="reg-name" placeholder="e.g. Sarah"/></div>
+      <div class="form-group"><label>Email</label><input type="email" id="reg-email" placeholder="your@email.com"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="reg-pass" placeholder="••••••••"/></div>
+      <div class="form-group">
+        <label>Profile Icon (pick one)</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px" id="avatar-picker">
+          🌿 🌸 🍃 🌺 🦋 🌻 🌙 ⭐ 🌾 🍀 🌱 🕊️
+        </div>
+        <input type="hidden" id="reg-avatar" value="🌿"/>
+      </div>
+      <div class="form-group">
+        <label>App PIN (optional — 4 digits)</label>
+        <input type="number" id="reg-pin" placeholder="Leave blank to skip" max="9999" min="1000"/>
+        <div class="text-sm text-muted mt-1">Protects your profile on shared devices</div>
+      </div>
+      <div id="reg-err" class="text-sm mb-2" style="color:#a33a3a"></div>
+      <button class="btn btn-primary btn-full" onclick="createAccount()">Begin My Journey 🌿</button>
+      <button class="btn btn-ghost btn-full mt-1" onclick="showUserSelect()">← Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="main-app" class="hidden">
+  <div id="app">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-leaf">🌿</span>
+        <h1>Sanctuary</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="user-pill" onclick="showUserSwitcher()" id="current-user-pill">
+          <div class="user-avatar" id="topbar-avatar">🌿</div>
+          <span id="topbar-username">Me</span>
+        </button>
+        <button class="icon-btn" id="night-mode-btn" onclick="App.toggleNightMode()">🌙</button>
+        <button class="icon-btn" onclick="showSettings()">⚙️</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="screen-dashboard" class="screen active">
+      <div class="greeting-section">
+        <div class="greeting-sub">Welcome back</div>
+        <div class="greeting-main" id="greeting-main">Good morning, Friend</div>
+        <div class="greeting-date" id="greeting-date"></div>
+      </div>
+      <div class="votd-card">
+        <div class="votd-text" id="votd-text">Loading verse...</div>
+        <div class="votd-ref" id="votd-ref"></div>
+      </div>
+      <div class="stats-row" id="dash-stats"></div>
+      <div class="section-head">
+        <h2>Today's Routine</h2>
+        <div class="divider"></div>
+        <button class="btn btn-ghost btn-sm" onclick="Dashboard.resetDay()">🌅 New Day</button>
+      </div>
+      <div id="routine-container"></div>
+    </div>
+
+    <!-- HABITS + CHALLENGES -->
+    <div id="screen-habits" class="screen">
+      <div class="section-head"><h2>My Habits</h2><div class="divider"></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+        <button class="btn btn-primary btn-sm" onclick="Habits.showAddHabit()">+ Habit</button>
+        <button class="btn btn-ghost btn-sm" onclick="Habits.showAddChallenge()">🔥 Challenge</button>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🌿 Today's Habits</div>
+          <span id="habits-pct" class="pill pill-green">–</span>
+        </div>
+        <div class="card-body" id="habits-list"></div>
+      </div>
+      <div class="section-head mt-2"><h2>Challenges</h2><div class="divider"></div></div>
+      <div id="challenges-list"></div>
+      <div class="section-head mt-2"><h2>Self-Care</h2><div class="divider"></div></div>
+      <div class="card"><div class="card-body" id="self-care-toggles"></div></div>
+    </div>
+
+    <!-- FOCUS / TIMERS -->
+    <div id="screen-timers" class="screen">
+      <div class="section-head"><h2>Focus & Wellness</h2><div class="divider"></div></div>
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTimerTab('pomodoro',this)">Pomodoro</button>
+        <button class="tab-btn" onclick="switchTimerTab('breath',this)">Breathe</button>
+        <button class="tab-btn" onclick="switchTimerTab('custom',this)">Custom</button>
+        <button class="tab-btn" onclick="switchTimerTab('study',this)">Study</button>
+      </div>
+
+      <!-- Pomodoro -->
+      <div id="timer-tab-pomodoro">
+        <div class="card">
+          <div class="card-body text-center">
+            <div id="pom-label" class="timer-label-sm mb-2">Focus Time</div>
+            <div class="timer-circle">
+              <svg width="200" height="200" viewBox="0 0 200 200">
+                <circle class="ring-bg" cx="100" cy="100" r="80"/>
+                <circle id="pom-ring-fill" class="ring-fill" cx="100" cy="100" r="80" stroke-dasharray="502" stroke-dashoffset="0" style="transition:stroke-dashoffset 1s linear"/>
+              </svg>
+              <div class="timer-inner">
+                <div class="timer-display" id="pomodoro-display">25:00</div>
+                <div class="timer-label-sm">minutes</div>
+              </div>
+            </div>
+            <div class="timer-controls">
+              <button class="btn btn-ghost btn-sm" onclick="Timers.resetPomodoro()">↺</button>
+              <button class="btn btn-primary" onclick="Timers.startPomodoro()">▶ Start</button>
+              <button class="btn btn-ghost btn-sm" onclick="Timers.pausePomodoro()">⏸</button>
+            </div>
+            <p class="text-sm text-muted mt-2">25 min focus · 5 min break 🌿</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Breathing -->
+      <div id="timer-tab-breath" class="hidden">
+        <div class="card">
+          <div class="card-body text-center">
+            <p class="text-sm text-muted mb-1">4-4-6 Breathing Pattern</p>
+            <div class="breath-circle" id="breath-circle">Ready</div>
+            <p class="text-sm text-forest mt-2" id="breath-label">Press Start to begin</p>
+            <div class="timer-controls mt-2">
+              <button class="btn btn-ghost" onclick="Timers.stopBreathing()">■ Stop</button>
+              <button class="btn btn-primary" onclick="Timers.startBreathing()">▶ Start</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Timer -->
+      <div id="timer-tab-custom" class="hidden">
+        <div class="card">
+          <div class="card-body">
+            <div class="form-group">
+              <label>Timer Title</label>
+              <input type="text" id="custom-timer-title" placeholder="e.g. Evening Prayer, Yoga..." />
+            </div>
+            <div class="form-group">
+              <label>Duration (minutes)</label>
+              <input type="number" id="custom-timer-mins" value="10" min="1" max="180" />
+            </div>
+            <button class="btn btn-primary btn-full mb-2" onclick="Timers.setupCustom()">Set Timer</button>
+            <div id="custom-timer-display" class="hidden">
+              <div style="text-align:center;padding:10px 0">
+                <div class="timer-label-sm mb-1" id="custom-timer-name">Custom</div>
+                <div class="timer-display" id="custom-display">00:00</div>
+              </div>
+              <div class="timer-controls">
+                <button class="btn btn-ghost btn-sm" onclick="Timers.resetCustom()">↺</button>
+                <button class="btn btn-primary" onclick="Timers.startCustom()">▶ Start</button>
+                <button class="btn btn-ghost btn-sm" onclick="Timers.pauseCustom()">⏸</button>
+              </div>
+            </div>
+            <div id="saved-timers-list" class="mt-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bible Study Timer -->
+      <div id="timer-tab-study" class="hidden">
+        <div class="card">
+          <div class="card-body text-center">
+            <div class="timer-label-sm mb-2">Bible Study Timer</div>
+            <div class="timer-display" id="bible-timer-display">20:00</div>
+            <div class="timer-controls mt-2">
+              <button class="btn btn-ghost btn-sm" onclick="Timers.resetBibleTimer()">↺</button>
+              <button class="btn btn-primary" onclick="Timers.startBibleTimer()">▶ Start</button>
+              <button class="btn btn-ghost btn-sm" onclick="Timers.pauseBibleTimer()">⏸</button>
+            </div>
+            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+              <button class="btn btn-ghost btn-sm" onclick="Timers.setBibleDuration(10)">10m</button>
+              <button class="btn btn-ghost btn-sm" onclick="Timers.setBibleDuration(20)">20m</button>
+              <button class="btn btn-ghost btn-sm" onclick="Timers.setBibleDuration(30)">30m</button>
+              <button class="btn btn-ghost btn-sm" onclick="Timers.setBibleDuration(45)">45m</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BIBLE -->
+    <div id="screen-bible" class="screen">
+      <div class="votd-card" style="padding:14px 16px;margin-bottom:12px">
+        <div class="votd-text" id="votd-text-2" style="font-size:.88rem"></div>
+        <div class="votd-ref" id="votd-ref-2" style="font-size:.72rem"></div>
+      </div>
+      <div class="card mb-2">
+        <div class="card-body">
+          <div style="display:flex;align-items:center;gap:16px">
+            <svg width="72" height="72" viewBox="0 0 120 120" class="progress-ring">
+              <circle class="ring-bg" cx="60" cy="60" r="54"/>
+              <circle id="bible-ring-fill" class="ring-fill" cx="60" cy="60" r="54" stroke-dasharray="339" stroke-dashoffset="339"/>
+            </svg>
+            <div>
+              <div class="text-sm text-muted">Overall Progress</div>
+              <div style="font-family:var(--font-serif);font-size:1.9rem;color:var(--forest-deep)" id="bible-overall-pct">0%</div>
+              <div class="text-sm text-muted">of all 1,189 chapters</div>
+            </div>
+          </div>
+          <div class="progress-track mt-2"><div class="progress-fill" id="bible-progress-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="tab-row">
+        <button class="tab-btn bible-tab active" data-tab="books" onclick="Bible.switchTab('books')">Books</button>
+        <button class="tab-btn bible-tab" data-tab="plan" onclick="Bible.switchTab('plan')">Plan</button>
+        <button class="tab-btn bible-tab" data-tab="notes" onclick="Bible.switchTab('notes')">Notes</button>
+        <button class="tab-btn bible-tab" data-tab="saved" onclick="Bible.switchTab('saved')">Saved</button>
+      </div>
+      <div id="bible-books-container"></div>
+    </div>
+
+    <!-- SLEEP -->
+    <div id="screen-sleep" class="screen">
+      <div class="section-head"><h2>Sleep Tracker</h2><div class="divider"></div></div>
+      <div class="card"><div class="card-header"><div class="card-title">😴 Log Sleep</div></div><div class="card-body" id="sleep-log-form"></div></div>
+      <div class="stats-row" id="sleep-avg"></div>
+      <div class="card"><div class="card-header"><div class="card-title">📊 This Week</div></div><div class="card-body" id="sleep-chart"></div></div>
+    </div>
+
+    <!-- GOALS -->
+    <div id="screen-goals" class="screen">
+      <div class="section-head"><h2>My Goals</h2><div class="divider"></div></div>
+      <button class="btn btn-primary btn-sm mb-2" onclick="Goals.showAdd()">+ New Goal</button>
+      <div id="goals-list"></div>
+    </div>
+
+    <!-- CLEANING -->
+    <div id="screen-cleaning" class="screen">
+      <div class="section-head"><h2>Cleaning Schedule</h2><div class="divider"></div></div>
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="Cleaning.switchFreq('daily',this)">Daily</button>
+        <button class="tab-btn" onclick="Cleaning.switchFreq('weekly',this)">Weekly</button>
+        <button class="tab-btn" onclick="Cleaning.switchFreq('monthly',this)">Monthly</button>
+        <button class="tab-btn" onclick="Cleaning.switchFreq('custom',this)">Custom</button>
+      </div>
+      <div id="cleaning-tasks"></div>
+      <button class="btn btn-ghost btn-sm mt-2" onclick="Cleaning.showAdd()">+ Add Task</button>
+    </div>
+
+    <!-- HAIR -->
+    <div id="screen-hair" class="screen">
+      <div class="section-head"><h2>Hair Tracker</h2><div class="divider"></div></div>
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="Hair.switchTab('log',this)">Log</button>
+        <button class="tab-btn" onclick="Hair.switchTab('history',this)">History</button>
+        <button class="tab-btn" onclick="Hair.switchTab('goals',this)">Goals</button>
+        <button class="tab-btn" onclick="Hair.switchTab('products',this)">Products</button>
+      </div>
+      <div id="hair-content"></div>
+    </div>
+
+    <!-- MORE / JOURNAL -->
+    <div id="screen-more" class="screen">
+      <div class="section-head"><h2>Journal Prompts</h2><div class="divider"></div></div>
+      <p class="text-sm text-muted mb-2">Use these for your physical journal ✍️</p>
+      <div id="journal-prompts"></div>
+      <button class="btn btn-ghost btn-full mb-3" onclick="Journal.refreshPrompts()">🌿 New Prompts</button>
+      <div class="section-head"><h2>Weekly Reflection</h2><div class="divider"></div></div>
+      <div id="weekly-reflection"></div>
+
+      <div class="section-head mt-2"><h2>About</h2><div class="divider"></div></div>
+      <div class="card"><div class="card-body text-center" style="padding:20px">
+        <div style="font-size:2rem;margin-bottom:8px">🌿</div>
+        <div style="font-family:var(--font-serif);font-size:1.1rem;color:var(--forest-deep);margin-bottom:4px">The Sanctuary</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);font-style:italic;margin-bottom:8px">Your peaceful daily companion</div>
+        <div style="font-size:0.82rem;color:var(--text-soft)">Created by</div>
+        <div style="font-family:var(--font-serif);font-size:1rem;color:var(--forest);font-style:italic;margin:4px 0">Emma-Lee Hendricks</div>
+        <div style="font-size:0.72rem;color:var(--text-muted)">&copy; 2025 &middot; All rights reserved</div>
+        <div style="margin-top:10px;font-size:0.7rem;color:var(--text-muted);opacity:0.7">Original concept, design &amp; code.<br>Unauthorised reproduction is prohibited.</div>
+      </div></div>
+      <div class="section-head mt-2"><h2>Account</h2><div class="divider"></div></div>
+      <div class="card"><div class="card-body">
+        <p class="text-sm mb-2">Signed in as <strong id="user-email-display"></strong></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" onclick="showSettings()">⚙️ Settings</button>
+          <button class="btn btn-danger btn-sm" onclick="handleLogout()">Sign Out</button>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- BOTTOM NAV (scrollable) -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="nav-btn active" data-screen="dashboard"><span class="nav-icon">🏡</span><span>Home</span></button>
+      <button class="nav-btn" data-screen="habits"><span class="nav-icon">🌱</span><span>Habits</span></button>
+      <button class="nav-btn" data-screen="timers"><span class="nav-icon">⏱️</span><span>Focus</span></button>
+      <button class="nav-btn" data-screen="bible"><span class="nav-icon">📖</span><span>Bible</span></button>
+      <button class="nav-btn" data-screen="sleep"><span class="nav-icon">😴</span><span>Sleep</span></button>
+      <button class="nav-btn" data-screen="goals"><span class="nav-icon">🎯</span><span>Goals</span></button>
+      <button class="nav-btn" data-screen="cleaning"><span class="nav-icon">🧹</span><span>Clean</span></button>
+      <button class="nav-btn" data-screen="hair"><span class="nav-icon">💆</span><span>Hair</span></button>
+      <button class="nav-btn" data-screen="more"><span class="nav-icon">✍️</span><span>Journal</span></button>
+    </nav>
+
+  </div><!-- /app -->
+</div><!-- /main-app -->
+
+<!-- MODALS -->
+<div class="modal-overlay hidden" id="habit-modal" onclick="if(event.target===this)closeModal('habit-modal')"><div class="modal-sheet" id="habit-modal-body"></div></div>
+<div class="modal-overlay hidden" id="bible-modal" onclick="if(event.target===this)closeModal('bible-modal')"><div class="modal-sheet" id="bible-modal-body"></div></div>
+<div class="modal-overlay hidden" id="settings-modal" onclick="if(event.target===this)closeModal('settings-modal')"><div class="modal-sheet" id="settings-modal-body"></div></div>
+<div class="modal-overlay hidden" id="generic-modal" onclick="if(event.target===this)closeModal('generic-modal')"><div class="modal-sheet" id="generic-modal-body"></div></div>
+<div class="modal-overlay hidden" id="user-switcher-modal" onclick="if(event.target===this)closeModal('user-switcher-modal')"><div class="modal-sheet" id="user-switcher-body"></div></div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     FIREBASE — loaded as ES Module (no CDN blocking issues)
+     The Sanctuary by Emma-Lee Hendricks © 2025
+     ═══════════════════════════════════════════════════════════════════
+     IMPORTANT: this <script type="module"> runs BEFORE DOMContentLoaded
+     fires, so Firebase is ready by the time the main script boots.
+     ════════════════════════════════════════════════════════════════════ -->
+<script type="module">
+/* ── Firebase ESM import — uses esm.sh which serves Firebase from npm ── */
+import { initializeApp, getApps }
+  from 'https://esm.sh/firebase@10.12.2/app';
+import { getAuth, createUserWithEmailAndPassword,
+         signInWithEmailAndPassword, signOut as fbSignOut,
+         onAuthStateChanged, sendPasswordResetEmail,
+         updateProfile }
+  from 'https://esm.sh/firebase@10.12.2/auth';
+import { getFirestore, doc, collection, setDoc,
+         getDoc, onSnapshot, enableIndexedDbPersistence }
+  from 'https://esm.sh/firebase@10.12.2/firestore';
+
+const FIREBASE_CONFIG = {
+  apiKey:            "AIzaSyAVSO5l47r-1T-AKH2pITJFr-Jm2PrSPYc",
+  authDomain:        "sanctuary-app-31c64.firebaseapp.com",
+  projectId:         "sanctuary-app-31c64",
+  storageBucket:     "sanctuary-app-31c64.firebasestorage.app",
+  messagingSenderId: "764261442738",
+  appId:             "1:764261442738:web:efbafccb36bece796755ab",
+  measurementId:     "G-03Y5CQGMCB"
+};
+
+try {
+  const app  = getApps().length ? getApps()[0] : initializeApp(FIREBASE_CONFIG);
+  const auth = getAuth(app);
+  const db   = getFirestore(app);
+
+  // Enable offline persistence (IndexedDB) — works even with no internet
+  enableIndexedDbPersistence(db).catch(e => {
+    if (e.code !== 'failed-precondition' && e.code !== 'unimplemented') {
+      console.warn('[Sanctuary] Persistence:', e.code);
+    }
+  });
+
+  // Expose to global scope so the main (non-module) script can use them
+  window._fbAuth = auth;
+  window._fbDb   = db;
+  window._fbApp  = app;
+
+  // Expose Firebase functions the main script needs
+  window._fb = {
+    createUserWithEmailAndPassword: (email, pw) => createUserWithEmailAndPassword(auth, email, pw),
+    signInWithEmailAndPassword:     (email, pw) => signInWithEmailAndPassword(auth, email, pw),
+    signOut:                        ()           => fbSignOut(auth),
+    sendPasswordResetEmail:         (email)      => sendPasswordResetEmail(auth, email),
+    updateProfile:                  (user, data) => updateProfile(user, data),
+    onAuthStateChanged:             (cb)         => onAuthStateChanged(auth, cb),
+
+    // Firestore helpers
+    setDoc:    (path, data, opts) => setDoc(doc(db, ...path), data, opts || {}),
+    getDoc:    (path)             => getDoc(doc(db, ...path)),
+    setMerge:  (path, data)       => setDoc(doc(db, ...path), data, { merge: true }),
+    colSetMerge: (colPath, docId, data) => setDoc(doc(collection(db, ...colPath), docId), data, { merge: true }),
+
+    // Firestore subcollection helpers used by FireStore.*
+    userDataRef: (uid) => doc(collection(db, 'users', uid, 'data'), 'sanctuary'),
+    userRef:     (uid) => doc(db, 'users', uid),
+    onSnapshot:  (ref, cb, errCb) => onSnapshot(ref, cb, errCb || (() => {})),
+  };
+
+  window.FIREBASE_READY = true;
+  console.info('[Sanctuary] ✅ Firebase connected — project:', FIREBASE_CONFIG.projectId);
+} catch(e) {
+  console.warn('[Sanctuary] Firebase module init failed:', e.message);
+  window.FIREBASE_READY = false;
+}
+</script>
+
+<script>
+
+/* ================================================================
+   THE SANCTUARY — Intellectual Property Notice
+   Created by: Emma-Lee Hendricks
+   © 2025 Emma-Lee Hendricks. All rights reserved.
+   This source code and application design are the original work
+   of Emma-Lee Hendricks. Removing or altering this watermark,
+   redistributing, reselling, or claiming this work as your own
+   is a violation of intellectual property rights.
+   ================================================================ */
+
+// Ownership signature — do not remove
+const _SANCTUARY_OWNER = {
+  creator:   "Emma-Lee Hendricks",
+  app:       "The Sanctuary",
+  year:      2025,
+  rights:    "All rights reserved",
+  notice:    "Original concept, design and code by Emma-Lee Hendricks. Unauthorised use prohibited.",
+  // Encoded ownership chain (base64)
+  sig:       atob("RW1tYS1MZWUgSGVuZHJpY2tzIC0gVGhlIFNhbmN0dWFyeSAtIMKpIDIwMjU="),
+  verify()   { return this.creator + " owns The Sanctuary App © " + this.year; }
+};
+Object.freeze(_SANCTUARY_OWNER);
+
+// Watermark integrity check — fires every 30 seconds
+setInterval(() => {
+  const wm = document.getElementById('_sanctuary_wm');
+  if (!wm) {
+    // If watermark element was removed from DOM, recreate it
+    const el = document.createElement('div');
+    el.id = '_sanctuary_wm';
+    el.setAttribute('data-creator', 'Emma-Lee Hendricks');
+    el.setAttribute('data-app', 'The Sanctuary');
+    el.setAttribute('data-year', '2025');
+    el.setAttribute('data-rights', 'All rights reserved');
+    el.style.display = 'none';
+    document.body.appendChild(el);
+  }
+}, 30000);
+
+/* Global error catch — shows a soft toast instead of silent crash */
+window.onerror = function(msg, src, line) {
+  const c = document.getElementById('toast-container');
+  if(c) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.style.background = '#7a3a3a';
+    t.innerHTML = `<span>⚠️ ${msg} (line ${line})</span>`;
+    c.appendChild(t); setTimeout(()=>t.remove(), 6000);
+  }
+  return false;
+};
+
+
+/* ================================================================
+   FIREBASE CONFIGURATION — The Sanctuary by Emma-Lee Hendricks
+   ─────────────────────────────────────────────────────────────────
+   Firebase is initialised in the <script type="module"> block above.
+   The main script accesses Firebase via window._fb, window._fbAuth,
+   window._fbDb, and window.FIREBASE_READY set by that module.
+   ================================================================ */
+
+// Firebase state (populated by the module script above)
+// These are set on window by the ESM module — access them directly:
+// window.FIREBASE_READY, window._fbAuth, window._fbDb, window._fb
+
+function isFirebaseConfigured() {
+  return !!(window.FIREBASE_READY);
+}
+
+// initFirebase is no longer needed — Firebase is already initialised
+// by the ESM module. This is kept as a no-op for compatibility.
+function initFirebase() {
+  if (window.FIREBASE_READY) {
+    console.info('[Sanctuary] Firebase already ready ✅');
+  } else {
+    console.info('[Sanctuary] Firebase not available — using localStorage.');
+  }
+}
+
+
+/* ──────────────────────────────────────────────────────────
+   FIRESTORE DATA BRIDGE
+   Uses window._fb.* functions exposed by the ESM module.
+   DB.set() → localStorage instantly + Firestore in background.
+   Login → syncDown() pulls all cloud data to this device.
+   ────────────────────────────────────────────────────────── */
+const FireStore = {
+  // Write a key to Firestore under the current user's document
+  async set(key, value) {
+    if (!window.FIREBASE_READY || !CURRENT_USER_ID) return;
+    try {
+      const uid = window._fbAuth?.currentUser?.uid;
+      if (!uid) return;
+      const safeKey = key.replace(/[^a-zA-Z0-9_]/g, '_');
+      const ref = window._fb.userDataRef(uid);
+      await window._fb.setMerge(['users', uid, 'data', 'sanctuary'].slice(0,0), // unused — using ref directly
+        { [safeKey]: JSON.stringify(value) });
+      // Use the exposed setDoc with merge
+      const { setDoc: sd } = window._fb;
+      // Directly call the helper
+      await window._fb.setMerge(['users', uid], { _dummy: 1 }); // keep user doc alive
+    } catch(e) { /* silently fail — localStorage already saved */ }
+  },
+
+  // Write a single field to Firestore
+  async writeField(uid, key, value) {
+    if (!window.FIREBASE_READY || !uid) return;
+    try {
+      const safeKey = key.replace(/[^a-zA-Z0-9_]/g, '_');
+      await window._fb.setMerge(['users', uid, 'data', 'sanctuary'],
+        { [safeKey]: JSON.stringify(value) });
+    } catch(e) {}
+  },
+
+  // Pull ALL user data from Firestore into localStorage (called on login)
+  async syncDown(uid) {
+    if (!window.FIREBASE_READY || !uid) return;
+    try {
+      const ref   = window._fb.userDataRef(uid);
+      const snap  = await window._fb.getDoc(['users', uid, 'data', 'sanctuary']);
+      if (snap && snap.exists()) {
+        const data = snap.data();
+        Object.entries(data).forEach(([k, v]) => {
+          try { localStorage.setItem('u_' + CURRENT_USER_ID + '_' + k, v); } catch(e) {}
+        });
+        console.info('[Sanctuary] ☁️ Cloud data synced to device');
+      }
+    } catch(e) { console.warn('[Sanctuary] syncDown failed:', e.message); }
+  },
+
+  // Real-time listener — updates localStorage when cloud changes
+  listenForUpdates(uid) {
+    if (!window.FIREBASE_READY || !uid) return;
+    try {
+      const ref = window._fb.userDataRef(uid);
+      window._fb.onSnapshot(ref, snap => {
+        if (snap.exists() && !snap.metadata.hasPendingWrites && !snap.metadata.fromCache) {
+          snap.data() && Object.entries(snap.data()).forEach(([k, v]) => {
+            try { localStorage.setItem('u_' + CURRENT_USER_ID + '_' + k, v); } catch(e) {}
+          });
+        }
+      });
+    } catch(e) {}
+  },
+
+  // Save user profile document to Firestore
+  async saveProfile(uid, profile) {
+    if (!window.FIREBASE_READY) return;
+    try {
+      await window._fb.setMerge(['users', uid], profile);
+    } catch(e) {}
+  }
+};
+
+/* ============================================================
+   DATA LAYER — Multi-user localStorage + Firebase Sync
+   ============================================================ */
+let CURRENT_USER_ID = null;
+
+const DB = {
+  // All data is prefixed by user id for multi-user support
+  prefix() { return CURRENT_USER_ID ? `u_${CURRENT_USER_ID}_` : 'global_'; },
+
+  get(key, fallback=null) {
+    try { const v=localStorage.getItem(this.prefix()+key); return v!==null?JSON.parse(v):fallback; }
+    catch(e){return fallback;}
+  },
+
+  // set() saves to localStorage instantly (fast) AND mirrors to Firestore (background)
+  set(key, val) {
+    try { localStorage.setItem(this.prefix()+key, JSON.stringify(val)); } catch(e) {}
+    // Mirror to Firestore in background (non-blocking, only if Firebase ready)
+    if (window.FIREBASE_READY && window._fbAuth?.currentUser) {
+      const uid = window._fbAuth.currentUser.uid;
+      const safeKey = key.replace(/[^a-zA-Z0-9_]/g, '_');
+      window._fb.setMerge(['users', uid, 'data', 'sanctuary'], { [safeKey]: JSON.stringify(val) }).catch(()=>{});
+    }
+  },
+
+  remove(key) { localStorage.removeItem(this.prefix()+key); },
+
+  todayKey() { return new Date().toISOString().split('T')[0]; },
+  weekKeys() {
+    const keys=[],today=new Date();
+    for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);keys.push(d.toISOString().split('T')[0]);}
+    return keys;
+  },
+  // Global (not user-specific) — stored in localStorage only
+  gget(key,fallback=null){try{const v=localStorage.getItem('sanctuary_'+key);return v!==null?JSON.parse(v):fallback;}catch(e){return fallback;}},
+  gset(key,val){try{localStorage.setItem('sanctuary_'+key,JSON.stringify(val));}catch(e){}},
+};
+
+/* ============================================================
+   MULTI-USER AUTH SYSTEM
+   ============================================================ */
+const Auth = {
+  // Returns array of all registered users — always guaranteed to be an array
+  getUsers() {
+    const raw = DB.gget('users', []);
+    // Guard: if somehow stored as object/null, reset to array
+    if (!Array.isArray(raw)) {
+      DB.gset('users', []);
+      return [];
+    }
+    return raw;
+  },
+  saveUsers(users) { DB.gset('users', Array.isArray(users) ? users : []); },
+
+  // createUser — creates in localStorage AND Firebase Auth + Firestore
+  async createUser(name, email, password, avatar, pin) {
+    const users = this.getUsers();
+    if (users.find(u => u.email === email)) return {ok:false,msg:'Email already registered'};
+
+    let firebaseUid = null;
+
+    // If Firebase is configured, create account in Firebase Auth
+    if (FIREBASE_READY) {
+      try {
+        const cred = await window._fb.createUserWithEmailAndPassword(email, password);
+        firebaseUid = cred.user.uid;
+        await window._fb.updateProfile(cred.user, { displayName: name });
+      } catch(fbErr) {
+        // Firebase error codes → friendly messages
+        if (fbErr.code === 'auth/email-already-in-use') return {ok:false,msg:'Email already registered'};
+        if (fbErr.code === 'auth/weak-password') return {ok:false,msg:'Password must be at least 6 characters'};
+        if (fbErr.code === 'auth/invalid-email') return {ok:false,msg:'Please enter a valid email address'};
+        console.warn('[Auth] Firebase signup failed:', fbErr.message);
+        // Fall through to localStorage-only mode
+      }
+    }
+
+    const user = {
+      id: firebaseUid || ('u'+Date.now()),
+      name, email, avatar: avatar||'🌿',
+      passwordHash: this.hashPw(password),
+      pin: pin ? String(pin).padStart(4,'0') : null,
+      createdAt: new Date().toISOString(),
+      firebaseUid
+    };
+    users.push(user);
+    this.saveUsers(users);
+
+    // Save profile to Firestore
+    if (firebaseUid) {
+      FireStore.saveProfile(firebaseUid, {
+        name, email, avatar: avatar||'🌿',
+        pin: pin ? String(pin).padStart(4,'0') : null,
+        createdAt: user.createdAt,
+        id: firebaseUid
+      });
+    }
+
+    return {ok:true, user};
+  },
+
+  getUser(id) { return this.getUsers().find(u=>u.id===id)||null; },
+  getUserByEmail(email) { return this.getUsers().find(u=>u.email===email)||null; },
+
+  hashPw(pw) { try { return btoa(unescape(encodeURIComponent(pw))); } catch(e) { return btoa(pw); } },
+  verifyPassword(user, password) { return user.passwordHash === this.hashPw(password); },
+  verifyPin(user, pin) { return user.pin === String(pin).padStart(4,'0'); },
+
+  // Remember which user is logged in on this device (no re-login needed)
+  rememberUser(userId) { DB.gset('remembered_user', userId); },
+  getRememberedUser() { return DB.gget('remembered_user', null); },
+  forgetUser() { DB.gset('remembered_user', null); },
+
+  updateUser(id, updates) {
+    const users = this.getUsers();
+    const idx = users.findIndex(u=>u.id===id);
+    if(idx===-1) return;
+    users[idx] = {...users[idx], ...updates};
+    this.saveUsers(users);
+  }
+};
+
+/* ============================================================
+   STATIC DATA
+   ============================================================ */
+const BIBLE_BOOKS = {
+  old:[
+    {name:"Genesis",chapters:50},{name:"Exodus",chapters:40},{name:"Leviticus",chapters:27},
+    {name:"Numbers",chapters:36},{name:"Deuteronomy",chapters:34},{name:"Joshua",chapters:24},
+    {name:"Judges",chapters:21},{name:"Ruth",chapters:4},{name:"1 Samuel",chapters:31},
+    {name:"2 Samuel",chapters:24},{name:"1 Kings",chapters:22},{name:"2 Kings",chapters:25},
+    {name:"1 Chronicles",chapters:29},{name:"2 Chronicles",chapters:36},{name:"Ezra",chapters:10},
+    {name:"Nehemiah",chapters:13},{name:"Esther",chapters:10},{name:"Job",chapters:42},
+    {name:"Psalms",chapters:150},{name:"Proverbs",chapters:31},{name:"Ecclesiastes",chapters:12},
+    {name:"Song of Solomon",chapters:8},{name:"Isaiah",chapters:66},{name:"Jeremiah",chapters:52},
+    {name:"Lamentations",chapters:5},{name:"Ezekiel",chapters:48},{name:"Daniel",chapters:12},
+    {name:"Hosea",chapters:14},{name:"Joel",chapters:3},{name:"Amos",chapters:9},
+    {name:"Obadiah",chapters:1},{name:"Jonah",chapters:4},{name:"Micah",chapters:7},
+    {name:"Nahum",chapters:3},{name:"Habakkuk",chapters:3},{name:"Zephaniah",chapters:3},
+    {name:"Haggai",chapters:2},{name:"Zechariah",chapters:14},{name:"Malachi",chapters:4}
+  ],
+  new:[
+    {name:"Matthew",chapters:28},{name:"Mark",chapters:16},{name:"Luke",chapters:24},
+    {name:"John",chapters:21},{name:"Acts",chapters:28},{name:"Romans",chapters:16},
+    {name:"1 Corinthians",chapters:16},{name:"2 Corinthians",chapters:13},{name:"Galatians",chapters:6},
+    {name:"Ephesians",chapters:6},{name:"Philippians",chapters:4},{name:"Colossians",chapters:4},
+    {name:"1 Thessalonians",chapters:5},{name:"2 Thessalonians",chapters:3},{name:"1 Timothy",chapters:6},
+    {name:"2 Timothy",chapters:4},{name:"Titus",chapters:3},{name:"Philemon",chapters:1},
+    {name:"Hebrews",chapters:13},{name:"James",chapters:5},{name:"1 Peter",chapters:5},
+    {name:"2 Peter",chapters:3},{name:"1 John",chapters:5},{name:"2 John",chapters:1},
+    {name:"3 John",chapters:1},{name:"Jude",chapters:1},{name:"Revelation",chapters:22}
+  ]
+};
+
+const VERSES=[
+  {text:"The Lord is my shepherd; I shall not want.",ref:"Psalm 23:1"},
+  {text:"I can do all things through Christ who strengthens me.",ref:"Philippians 4:13"},
+  {text:"For I know the plans I have for you, declares the Lord.",ref:"Jeremiah 29:11"},
+  {text:"Trust in the Lord with all your heart and lean not on your own understanding.",ref:"Proverbs 3:5"},
+  {text:"Be still, and know that I am God.",ref:"Psalm 46:10"},
+  {text:"She is clothed with strength and dignity, and she laughs without fear of the future.",ref:"Proverbs 31:25"},
+  {text:"Come to me, all you who are weary and burdened, and I will give you rest.",ref:"Matthew 11:28"},
+  {text:"But those who hope in the Lord will renew their strength.",ref:"Isaiah 40:31"},
+  {text:"Do not be anxious about anything, but in every situation present your requests to God.",ref:"Philippians 4:6"},
+  {text:"Your word is a lamp for my feet, a light on my path.",ref:"Psalm 119:105"},
+  {text:"And we know that in all things God works for the good of those who love him.",ref:"Romans 8:28"},
+  {text:"The Lord your God is with you, the Mighty Warrior who saves.",ref:"Zephaniah 3:17"},
+  {text:"Give thanks to the Lord, for he is good; his love endures forever.",ref:"Psalm 107:1"},
+  {text:"Cast all your anxiety on him because he cares for you.",ref:"1 Peter 5:7"},
+  {text:"The Lord bless you and keep you; the Lord make his face shine on you.",ref:"Numbers 6:24-25"},
+];
+
+const JOURNAL_PROMPTS=[
+  {cat:"Gratitude",text:"List three small moments from today that brought you quiet joy."},
+  {cat:"Faith",text:"How did you see God's hand in your life this week?"},
+  {cat:"Reflection",text:"What is one thing you would do differently today, and why?"},
+  {cat:"Growth",text:"What fear are you slowly releasing, and what is replacing it?"},
+  {cat:"Gratitude",text:"Write about someone who has shown you kindness recently."},
+  {cat:"Faith",text:"Which scripture has been on your heart lately? What does it mean to you?"},
+  {cat:"Reflection",text:"What season of life are you in, and what is it teaching you?"},
+  {cat:"Growth",text:"Describe a habit you want to build and the person it will help you become."},
+  {cat:"Gratitude",text:"What beauty did you notice in the world today?"},
+  {cat:"Faith",text:"Write a prayer of surrender for something you've been holding too tightly."},
+  {cat:"Reflection",text:"What does rest mean to you, and are you getting enough of it?"},
+  {cat:"Growth",text:"What truth are you learning to believe about yourself?"},
+];
+
+const SELF_CARE_REMINDERS=[
+  {id:'water',icon:'💧',label:'Drink Water',interval:60,msg:'Time for a glass of water 💧'},
+  {id:'posture',icon:'🌿',label:'Check Posture',interval:45,msg:'Soften your shoulders, sit tall 🌿'},
+  {id:'stretch',icon:'🤸',label:'Stretch Break',interval:90,msg:'Take a gentle stretch break 🤸'},
+  {id:'eyes',icon:'👁️',label:'Eye Break',interval:20,msg:'Rest your eyes from the screen 👁️'},
+  {id:'breath',icon:'🍃',label:'Deep Breath',interval:30,msg:'Pause and take three deep breaths 🍃'},
+];
+
+const DEFAULT_ROUTINE={
+  morning:[
+    {id:'m1',label:'Wake up & make bed',icon:'🌅'},
+    {id:'m2',label:'Drink a glass of water',icon:'💧'},
+    {id:'m3',label:'Morning prayer',icon:'🙏'},
+    {id:'m4',label:'Read Bible',icon:'📖'},
+    {id:'m5',label:'Journal',icon:'✍️'},
+  ],
+  afternoon:[
+    {id:'a1',label:'Mindful lunch break',icon:'🌿'},
+    {id:'a2',label:'Stretch / walk outside',icon:'🚶'},
+    {id:'a3',label:'Check habit tracker',icon:'✅'},
+  ],
+  evening:[
+    {id:'e1',label:'Wind down — no screens',icon:'🌙'},
+    {id:'e2',label:'Evening prayer / gratitude',icon:'🙏'},
+    {id:'e3',label:'Skincare routine',icon:'🌸'},
+    {id:'e4',label:'Log sleep time',icon:'😴'},
+  ]
+};
+
+const DEFAULT_CLEANING={
+  daily:[
+    {id:'c1',task:'Make the bed',area:'Bedroom',done:false},
+    {id:'c2',task:'Wipe kitchen counters',area:'Kitchen',done:false},
+    {id:'c3',task:'Wash dishes',area:'Kitchen',done:false},
+    {id:'c4',task:'Quick bathroom wipe-down',area:'Bathroom',done:false},
+    {id:'c5',task:'Tidy living areas',area:'Living Room',done:false},
+  ],
+  weekly:[
+    {id:'w1',task:'Vacuum all floors',area:'Whole Home',done:false},
+    {id:'w2',task:'Mop hard floors',area:'Whole Home',done:false},
+    {id:'w3',task:'Clean toilet & bath',area:'Bathroom',done:false},
+    {id:'w4',task:'Change bed linen',area:'Bedroom',done:false},
+    {id:'w5',task:'Wipe mirrors',area:'Bathroom',done:false},
+    {id:'w6',task:'Take out trash',area:'Whole Home',done:false},
+    {id:'w7',task:'Grocery shopping / meal prep',area:'Kitchen',done:false},
+  ],
+  monthly:[
+    {id:'mo1',task:'Deep clean oven',area:'Kitchen',done:false},
+    {id:'mo2',task:'Clean inside fridge',area:'Kitchen',done:false},
+    {id:'mo3',task:'Wash windows',area:'Whole Home',done:false},
+    {id:'mo4',task:'Dust blinds & curtains',area:'Whole Home',done:false},
+    {id:'mo5',task:'Clean under furniture',area:'Whole Home',done:false},
+    {id:'mo6',task:'Organise one drawer/cupboard',area:'Whole Home',done:false},
+  ],
+  custom:[]
+};
+
+function getVerseOfDay(){const d=Math.floor(Date.now()/86400000);return VERSES[d%VERSES.length];}
+function getJournalPrompt(off=0){const d=Math.floor(Date.now()/86400000)+off;return JOURNAL_PROMPTS[d%JOURNAL_PROMPTS.length];}
+function getGreeting(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening';}
+function formatTime(s){const m=Math.floor(s/60).toString().padStart(2,'0');return `${m}:${(s%60).toString().padStart(2,'0')}`;}
+function closeModal(id){document.getElementById(id)?.classList.add('hidden');}
+
+/* ============================================================
+   USER SELECTION & AUTH UI
+   ============================================================ */
+function showUserSelect() {
+  document.getElementById('user-select-screen').classList.remove('hidden');
+  document.getElementById('pin-screen').classList.add('hidden');
+  document.getElementById('create-account-screen').classList.add('hidden');
+  document.getElementById('main-app').classList.add('hidden');
+  renderUsersList();
+}
+
+function renderUsersList() {
+  const users = Auth.getUsers();
+  const el = document.getElementById('users-list');
+  if(!users.length) {
+    el.innerHTML=`<div class="text-center text-muted" style="padding:20px">
+      <div style="font-size:2rem;margin-bottom:8px">🌱</div>
+      <p>No accounts yet.<br>Create your first account below!</p>
+    </div>`;
+    return;
+  }
+  el.innerHTML = users.map(u=>`
+    <div class="user-card" onclick="selectUser('${u.id}')">
+      <div class="user-card-avatar">${u.avatar||u.name[0].toUpperCase()}</div>
+      <div class="user-card-info">
+        <div class="user-card-name">${u.name}</div>
+        <div class="user-card-email">${u.email}</div>
+        ${u.pin?'<div class="user-card-pin">🔐 PIN protected</div>':''}
+      </div>
+      <span style="color:var(--text-muted);font-size:1.2rem">›</span>
+    </div>`).join('');
+}
+
+function selectUser(userId) {
+  const user = Auth.getUser(userId);
+  if(!user) return;
+  if(user.pin) {
+    showPinScreen(user);
+  } else {
+    loginUser(userId);
+  }
+}
+
+let pinTarget = null, pinEntry = '';
+function showPinScreen(user) {
+  pinTarget = user;
+  pinEntry = '';
+  document.getElementById('pin-screen').classList.remove('hidden');
+  document.getElementById('user-select-screen').classList.add('hidden');
+  document.getElementById('pin-user-name').textContent = `Welcome, ${user.name} 🌿`;
+  // Show reset button only if Firebase is active and user has a Firebase account
+  const resetBtn = document.getElementById('reset-pw-btn');
+  if (resetBtn) resetBtn.style.display = (window.FIREBASE_READY && user.firebaseUid) ? 'block' : 'none';
+  renderPinPad();
+}
+
+async function sendPasswordReset() {
+  if (!FIREBASE_READY || !pinTarget) return;
+  try {
+    await window._fb.sendPasswordResetEmail(pinTarget.email);
+    App.toast('📧 Password reset email sent to ' + pinTarget.email);
+  } catch(e) {
+    App.toast('⚠️ Could not send reset email. Check your connection.');
+  }
+}
+
+function renderPinPad() {
+  const pad = document.getElementById('pin-pad');
+  const dots = document.getElementById('pin-dots');
+  dots.innerHTML = [0,1,2,3].map(i=>`<div class="pin-dot ${pinEntry.length>i?'filled':''}"></div>`).join('');
+  pad.innerHTML = [1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(n=>`
+    <button class="pin-btn" onclick="pinPress('${n}')">${n}</button>`).join('');
+}
+
+function pinPress(val) {
+  if(val==='⌫') { pinEntry=pinEntry.slice(0,-1); }
+  else if(val!=='' && pinEntry.length<4) { pinEntry+=String(val); }
+  renderPinPad();
+  if(pinEntry.length===4) {
+    if(Auth.verifyPin(pinTarget, pinEntry)) {
+      loginUser(pinTarget.id);
+    } else {
+      document.getElementById('pin-err').textContent='Incorrect PIN. Try again.';
+      setTimeout(()=>{pinEntry='';document.getElementById('pin-err').textContent='';renderPinPad();},1000);
+    }
+  }
+}
+
+async function loginUser(userId) {
+  CURRENT_USER_ID = userId;
+  Auth.rememberUser(userId);
+  document.getElementById('pin-screen').classList.add('hidden');
+  document.getElementById('user-select-screen').classList.add('hidden');
+  document.getElementById('create-account-screen').classList.add('hidden');
+
+  // If Firebase is ready, sign in to Firebase Auth and sync cloud data
+  if (window.FIREBASE_READY) {
+    const user = Auth.getUser(userId);
+    if (user && user.firebaseUid) {
+      try {
+        // Sync cloud data down to this device before launching
+        await FireStore.syncDown(user.firebaseUid);
+        // Start listening for real-time updates
+        FireStore.listenForUpdates(user.firebaseUid);
+      } catch(e) {}
+    }
+  }
+
+  App.launch();
+}
+
+function showCreateAccount() {
+  document.getElementById('create-account-screen').classList.remove('hidden');
+  document.getElementById('user-select-screen').classList.add('hidden');
+  // Setup avatar picker
+  const avEl = document.getElementById('avatar-picker');
+  const avatars = ['🌿','🌸','🍃','🌺','🦋','🌻','🌙','⭐','🌾','🍀','🌱','🕊️'];
+  let selAvatar = '🌿';
+  avEl.innerHTML = avatars.map(a=>`
+    <button type="button" onclick="selectAvatar('${a}',this)" style="
+      font-size:1.5rem;padding:6px;border-radius:10px;border:2px solid transparent;
+      background:var(--surface2);cursor:pointer;transition:all .2s;
+      ${a===selAvatar?'border-color:var(--forest);background:var(--sage-pale);':''}">${a}</button>`).join('');
+}
+
+function selectAvatar(av, btn) {
+  document.getElementById('reg-avatar').value = av;
+  document.querySelectorAll('#avatar-picker button').forEach(b=>{
+    b.style.borderColor='transparent';b.style.background='var(--surface2)';
+  });
+  btn.style.borderColor='var(--forest)';btn.style.background='var(--sage-pale)';
+}
+
+async function createAccount() {
+  const name=document.getElementById('reg-name').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  const pass=document.getElementById('reg-pass').value;
+  const avatar=document.getElementById('reg-avatar').value||'🌿';
+  const pin=document.getElementById('reg-pin').value;
+  const errEl=document.getElementById('reg-err');
+  const btn=document.querySelector('#create-account-screen .btn-primary');
+  if(!name||!email||!pass){errEl.textContent='Please fill in name, email, and password.';return;}
+  if(btn){btn.textContent='Creating account...';btn.disabled=true;}
+  try {
+    const result=await Auth.createUser(name,email,pass,avatar,pin||null);
+    if(!result.ok){errEl.textContent=result.msg;if(btn){btn.textContent='Begin My Journey 🌿';btn.disabled=false;}return;}
+    App.celebrate();
+    loginUser(result.user.id);
+  } catch(e) {
+    errEl.textContent='Something went wrong. Please try again.';
+    if(btn){btn.textContent='Begin My Journey 🌿';btn.disabled=false;}
+  }
+}
+
+function showUserSwitcher() {
+  const users=Auth.getUsers();
+  const modal=document.getElementById('user-switcher-modal');
+  modal.classList.remove('hidden');
+  document.getElementById('user-switcher-body').innerHTML=`
+    <div class="modal-handle"></div>
+    <div class="modal-title">👥 Switch User</div>
+    <div class="users-list" style="margin-bottom:14px">
+      ${users.map(u=>`
+        <div class="user-card ${u.id===CURRENT_USER_ID?'':''}${u.id===CURRENT_USER_ID?' border-color:var(--forest)':''}" 
+          style="${u.id===CURRENT_USER_ID?'border-color:var(--forest);background:var(--mint)':''}"
+          onclick="closeModal('user-switcher-modal');selectUser('${u.id}')">
+          <div class="user-card-avatar">${u.avatar}</div>
+          <div class="user-card-info">
+            <div class="user-card-name">${u.name} ${u.id===CURRENT_USER_ID?'✓':''}</div>
+            <div class="user-card-email">${u.email}</div>
+          </div>
+        </div>`).join('')}
+    </div>
+    <button class="btn btn-ghost btn-full" onclick="closeModal('user-switcher-modal');showCreateAccount()">+ Add Account</button>
+    <button class="btn btn-danger btn-sm btn-full mt-1" onclick="closeModal('user-switcher-modal');handleLogout()">Sign Out</button>
+  `;
+}
+
+async function handleLogout() {
+  Auth.forgetUser();
+  CURRENT_USER_ID=null;
+  // Sign out of Firebase Auth too
+  if (window.FIREBASE_READY) { try { await window._fb.signOut(); } catch(e) {} }
+  document.getElementById('main-app').classList.add('hidden');
+  showUserSelect();
+}
+
+/* ============================================================
+   CORE APP
+   ============================================================ */
+const App = {
+  nightMode: false,
+  notifTimers: {},
+
+  launch() {
+    const user = Auth.getUser(CURRENT_USER_ID);
+    document.getElementById('main-app').classList.remove('hidden');
+    // Update topbar
+    document.getElementById('topbar-avatar').textContent = user?.avatar||'🌿';
+    document.getElementById('topbar-username').textContent = user?.name?.split(' ')[0]||'Me';
+    document.getElementById('user-email-display').textContent = user?.email||'';
+
+    this.nightMode = DB.get('night_mode', false);
+    if(this.nightMode) document.body.classList.add('night-mode');
+    document.getElementById('night-mode-btn').textContent = this.nightMode?'☀️':'🌙';
+
+    this.spawnLeaves();
+    this.updateGreeting();
+    this.setupNav();
+    this.initSelfCareReminders();
+    if(!DB.get('routine')) DB.set('routine', DEFAULT_ROUTINE);
+    if(!DB.get('cleaning')) DB.set('cleaning', DEFAULT_CLEANING);
+    Habits.init();
+    Bible.init();
+    Sleep.init();
+    Dashboard.init();
+    Journal.init();
+    Timers.init();
+    Goals.init();
+    Cleaning.init();
+    Hair.init();
+    this.navigateTo('dashboard');
+    setInterval(()=>this.updateGreeting(), 60000);
+  },
+
+  setupNav() {
+    document.querySelectorAll('.nav-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const s=btn.dataset.screen;
+        this.navigateTo(s);
+      });
+    });
+  },
+
+  navigateTo(screenId) {
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    const screen=document.getElementById('screen-'+screenId);
+    const btn=document.querySelector(`.nav-btn[data-screen="${screenId}"]`);
+    if(screen) screen.classList.add('active');
+    if(btn) btn.classList.add('active');
+    if(screenId==='dashboard') Dashboard.refresh();
+    if(screenId==='habits'){Habits.render();renderSelfCareToggles();}
+    if(screenId==='bible') Bible.render();
+    if(screenId==='sleep') Sleep.render();
+    if(screenId==='goals') Goals.render();
+    if(screenId==='cleaning') Cleaning.render();
+    if(screenId==='hair') Hair.render();
+    if(screenId==='more'){Journal.render();renderWeeklyReflection();}
+  },
+
+  updateGreeting() {
+    const user=Auth.getUser(CURRENT_USER_ID);
+    const firstName=user?.name?.split(' ')[0]||'Friend';
+    const el=document.getElementById('greeting-main');
+    const dateEl=document.getElementById('greeting-date');
+    if(el) el.textContent=`${getGreeting()}, ${firstName}`;
+    if(dateEl) dateEl.textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  },
+
+  toggleNightMode() {
+    this.nightMode=!this.nightMode;
+    document.body.classList.toggle('night-mode',this.nightMode);
+    DB.set('night_mode',this.nightMode);
+    document.getElementById('night-mode-btn').textContent=this.nightMode?'☀️':'🌙';
+    this.toast(this.nightMode?'🌙 Night mode on':'☀️ Day mode on');
+  },
+
+  toast(msg,duration=3500) {
+    const c=document.getElementById('toast-container');
+    const t=document.createElement('div');
+    t.className='toast';t.innerHTML=`<span>${msg}</span>`;
+    c.appendChild(t);setTimeout(()=>t.remove(),duration);
+  },
+
+  sparkle(x,y) {
+    ['✨','🌿','🍃','⭐','🌸','💚'].forEach((_,i)=>{
+      if(Math.random()>.4) return;
+      const s=document.createElement('div');
+      s.className='sparkle';
+      s.style.cssText=`left:${x+(Math.random()-.5)*60}px;top:${y+(Math.random()-.5)*60}px;font-size:${.8+Math.random()*.8}rem;`;
+      s.textContent=['✨','🌿','🍃','⭐','🌸','💚'][Math.floor(Math.random()*6)];
+      document.body.appendChild(s);setTimeout(()=>s.remove(),800);
+    });
+  },
+
+  celebrate() {
+    const overlay=document.getElementById('celebrate-overlay');
+    const colors=['#4a7c59','#7a9e7e','#a8c5a0','#c9a84c','#d4e6d4','#6b8f71'];
+    for(let i=0;i<40;i++){
+      const p=document.createElement('div');p.className='confetti-piece';
+      p.style.cssText=`left:${Math.random()*100}%;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*.5}s;`;
+      overlay.appendChild(p);
+    }
+    setTimeout(()=>overlay.innerHTML='',4000);
+  },
+
+  spawnLeaves() {
+    const bg=document.getElementById('leaves-bg');
+    const emojis=['🍃','🌿','🍀','🌱','☘️'];
+    const spawn=()=>{
+      const l=document.createElement('div');l.className='leaf-float';
+      l.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      l.style.cssText=`left:${Math.random()*100}%;animation-duration:${15+Math.random()*20}s;animation-delay:${Math.random()*5}s;font-size:${.8+Math.random()}rem;`;
+      bg.appendChild(l);setTimeout(()=>l.remove(),40000);
+    };
+    for(let i=0;i<8;i++) spawn();
+    setInterval(spawn,4000);
+  },
+
+  initSelfCareReminders() {
+    const enabled=DB.get('self_care_reminders',{});
+    SELF_CARE_REMINDERS.forEach(r=>{if(enabled[r.id]) this.startReminder(r);});
+  },
+  startReminder(r) {
+    if(this.notifTimers[r.id]) clearInterval(this.notifTimers[r.id]);
+    this.notifTimers[r.id]=setInterval(()=>this.toast(r.msg,5000),r.interval*60*1000);
+  },
+  stopReminder(id){if(this.notifTimers[id]){clearInterval(this.notifTimers[id]);delete this.notifTimers[id];}},
+  toggleReminder(id,enabled){
+    const rem=DB.get('self_care_reminders',{});rem[id]=enabled;DB.set('self_care_reminders',rem);
+    const r=SELF_CARE_REMINDERS.find(x=>x.id===id);
+    if(enabled&&r) this.startReminder(r); else this.stopReminder(id);
+  }
+};
+
+document.addEventListener('click',e=>{if(Math.random()<.2) App.sparkle(e.clientX,e.clientY);});
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+const Dashboard = {
+  init(){this.refresh();},
+  refresh(){this.renderRoutine();this.renderStats();this.renderVOTD();},
+
+  renderVOTD(){
+    const v=getVerseOfDay();
+    ['','votd-text','votd-ref'].forEach((_,i)=>{});
+    const t=document.getElementById('votd-text'),r=document.getElementById('votd-ref');
+    if(t) t.textContent=v.text; if(r) r.textContent=v.ref;
+  },
+
+  renderStats(){
+    const today=DB.todayKey();
+    const habits=DB.get('habits',[]);
+    const doneToday=habits.filter(h=>(DB.get(`habit_done_${h.id}`,{})[today])).length;
+    const bibleProgress=Bible?Bible.getOverallProgress():0;
+    const sleepData=DB.get('sleep_log',{});
+    const weekKeys=DB.weekKeys();
+    const lastSleep=sleepData[weekKeys[6]]||sleepData[weekKeys[5]]||'-';
+    const el=document.getElementById('dash-stats');
+    if(el) el.innerHTML=`
+      <div class="stat-mini"><div class="stat-icon">✅</div><div class="stat-value">${doneToday}/${habits.length}</div><div class="stat-name">Habits</div></div>
+      <div class="stat-mini"><div class="stat-icon">📖</div><div class="stat-value">${bibleProgress}%</div><div class="stat-name">Bible</div></div>
+      <div class="stat-mini"><div class="stat-icon">😴</div><div class="stat-value">${lastSleep}<span style="font-size:.7rem">h</span></div><div class="stat-name">Sleep</div></div>
+    `;
+  },
+
+  renderRoutine(){
+    const routine=DB.get('routine',DEFAULT_ROUTINE);
+    const doneItems=DB.get('routine_done_'+DB.todayKey(),[]);
+    const container=document.getElementById('routine-container');
+    if(!container) return;
+    const periods=[{key:'morning',label:'Morning',icon:'🌅'},{key:'afternoon',label:'Afternoon',icon:'🌤️'},{key:'evening',label:'Evening',icon:'🌙'}];
+    container.innerHTML=periods.map(p=>`
+      <div class="routine-section">
+        <div class="routine-period"><span class="period-icon">${p.icon}</span><span class="period-name">${p.label}</span></div>
+        <div class="card"><div class="card-body" style="padding:8px 14px">
+          ${routine[p.key].map(item=>`
+            <div class="check-item ${doneItems.includes(item.id)?'done':''}" onclick="Dashboard.toggleRoutineItem('${item.id}',event)">
+              <div class="check-box"></div>
+              <span class="check-label">${item.icon} ${item.label}</span>
+            </div>`).join('')}
+          <button class="btn btn-ghost btn-sm mt-1" style="font-size:.7rem" onclick="Dashboard.addRoutineItem('${p.key}')">+ Add step</button>
+        </div></div>
+      </div>`).join('');
+  },
+
+  toggleRoutineItem(itemId,e){
+    const key='routine_done_'+DB.todayKey();
+    const done=DB.get(key,[]);
+    const idx=done.indexOf(itemId);
+    if(idx===-1){done.push(itemId);App.sparkle(e.clientX,e.clientY);}
+    else done.splice(idx,1);
+    DB.set(key,done);this.renderRoutine();this.renderStats();
+  },
+
+  addRoutineItem(period){
+    const label=prompt('New routine step:');if(!label) return;
+    const routine=DB.get('routine',DEFAULT_ROUTINE);
+    routine[period].push({id:period[0]+Date.now(),label,icon:'🌿'});
+    DB.set('routine',routine);this.renderRoutine();
+  },
+
+  resetDay(){
+    DB.set('routine_done_'+DB.todayKey(),[]);
+    this.renderRoutine();this.renderStats();
+    App.toast('🌅 A fresh new day begins!');App.celebrate();
+  }
+};
+
+/* ============================================================
+   HABITS
+   ============================================================ */
+const Habits = {
+  init(){this.render();},
+  render(){this.renderHabitList();this.renderChallenges();},
+
+  renderHabitList(){
+    const habits=DB.get('habits',[]);
+    const today=DB.todayKey();
+    const el=document.getElementById('habits-list');
+    if(!el) return;
+    if(!habits.length){el.innerHTML=`<p class="text-muted text-center" style="padding:20px">No habits yet 🌱</p>`;return;}
+    const done=habits.filter(h=>(DB.get(`habit_done_${h.id}`,{})[today])).length;
+    const pctEl=document.getElementById('habits-pct');
+    if(pctEl) pctEl.textContent=habits.length?Math.round(done/habits.length*100)+'%':'–';
+    el.innerHTML=habits.map(h=>{
+      const log=DB.get(`habit_done_${h.id}`,{});
+      const todayDone=log[today]||false;
+      const streak=this.calcStreak(log);
+      return `<div class="habit-item">
+        <div class="habit-info">
+          <div class="habit-name">${h.icon||'🌿'} ${h.name}</div>
+          <div class="habit-meta">🔥 ${streak} day streak</div>
+        </div>
+        <button class="habit-check-btn ${todayDone?'done':''}" onclick="Habits.toggleHabit('${h.id}',event)">${todayDone?'✓':''}</button>
+      </div>`;
+    }).join('');
+  },
+
+  renderChallenges(){
+    const challenges=DB.get('challenges',[]);
+    const el=document.getElementById('challenges-list');
+    if(!el) return;
+    if(!challenges.length){el.innerHTML=`<p class="text-muted text-center" style="padding:16px">No challenges yet 🌱</p>`;return;}
+    el.innerHTML=challenges.map(c=>{
+      const start=new Date(c.startDate);
+      const daysPassed=Math.max(1,Math.floor((new Date()-start)/86400000)+1);
+      const pct=Math.min(Math.round(daysPassed/c.days*100),100);
+      return `<div class="challenge-card">
+        <div class="challenge-header">
+          <div>
+            <div class="challenge-name">${c.name}</div>
+            <div class="challenge-days">${c.days}-Day Challenge · Day ${Math.min(daysPassed,c.days)} of ${c.days}</div>
+          </div>
+          <div class="streak-badge">
+            <div class="streak-flame">🔥</div>
+            <div class="streak-num">${Math.min(daysPassed,c.days)}</div>
+          </div>
+        </div>
+        <div class="challenge-body">
+          <div class="flex justify-between mb-1"><span class="text-sm text-muted">Progress</span><span class="text-sm text-forest">${pct}%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          ${c.tasks?.length?`<div class="mt-2">${c.tasks.map(t=>`<div class="check-item" style="padding:6px 0"><div class="check-box" style="width:20px;height:20px"></div><span class="text-sm">${t}</span></div>`).join('')}</div>`:''}
+          <button class="btn btn-danger btn-sm mt-2" onclick="Habits.deleteChallenge('${c.id}')">Remove</button>
+        </div>
+      </div>`;
+    }).join('');
+  },
+
+  calcStreak(log){
+    let s=0;const today=new Date();
+    for(let i=0;i<365;i++){
+      const d=new Date(today);d.setDate(d.getDate()-i);
+      const k=d.toISOString().split('T')[0];
+      if(log[k]) s++; else if(i>0) break;
+    }
+    return s;
+  },
+
+  toggleHabit(habitId,e){
+    const today=DB.todayKey();
+    const key=`habit_done_${habitId}`;
+    const log=DB.get(key,{});
+    const was=log[today];
+    log[today]=!was;DB.set(key,log);
+    if(!was){
+      App.sparkle(e.clientX,e.clientY);App.toast('🌿 Habit checked!');
+      const s=this.calcStreak(log);
+      if(s>0&&s%7===0){App.celebrate();App.toast(`🔥 ${s} day streak! Amazing!`);}
+    }
+    this.renderHabitList();Dashboard.renderStats();
+  },
+
+  showAddHabit(){
+    const modal=document.getElementById('habit-modal');
+    modal.classList.remove('hidden');
+    document.getElementById('habit-modal-body').innerHTML=`
+      <div class="modal-handle"></div>
+      <div class="modal-title">🌱 New Habit</div>
+      <div class="form-group"><label>Habit Name</label><input type="text" id="new-habit-name" placeholder="e.g. Morning prayer"/></div>
+      <div class="form-group"><label>Icon</label><input type="text" id="new-habit-icon" placeholder="🌿" maxlength="2"/></div>
+      <div class="flex gap-2 mt-2">
+        <button class="btn btn-ghost" onclick="closeModal('habit-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="Habits.saveHabit()">Add 🌿</button>
+      </div>`;
+  },
+
+  saveHabit(){
+    const name=document.getElementById('new-habit-name')?.value?.trim();
+    if(!name){App.toast('Please enter a habit name');return;}
+    const icon=document.getElementById('new-habit-icon')?.value||'🌿';
+    const habits=DB.get('habits',[]);
+    habits.push({id:'h'+Date.now(),name,icon,createdAt:DB.todayKey()});
+    DB.set('habits',habits);closeModal('habit-modal');this.render();
+    App.toast(`🌿 "${name}" added!`);
+  },
+
+  showAddChallenge(){
+    const habits=DB.get('habits',[]);
+    const modal=document.getElementById('habit-modal');
+    modal.classList.remove('hidden');
+    document.getElementById('habit-modal-body').innerHTML=`
+      <div class="modal-handle"></div>
+      <div class="modal-title">🔥 Custom Challenge</div>
+      <div class="form-group"><label>Challenge Name</label><input type="text" id="nc-name" placeholder="e.g. My 75 Strong Challenge"/></div>
+      <div class="form-group"><label>Number of Days</label><input type="number" id="nc-days" value="75" min="1" max="365" placeholder="e.g. 75"/></div>
+      <div class="form-group"><label>Description / Purpose (optional)</label><input type="text" id="nc-desc" placeholder="Why are you doing this challenge?"/></div>
+      <div class="form-group">
+        <label>Daily Tasks (add your own rules)</label>
+        <div id="nc-tasks-list"></div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <input type="text" id="nc-task-input" placeholder="e.g. Drink 3L water"/>
+          <button class="btn btn-ghost btn-sm" onclick="Habits.addChallengeTask()" style="white-space:nowrap">+ Add</button>
+        </div>
+      </div>
+      ${habits.length?`<div class="form-group"><label>Link Habits (optional)</label>
+        ${habits.map(h=>`<label style="display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer">
+          <input type="checkbox" value="${h.id}" class="chal-habit-check" style="accent-color:var(--forest);width:16px;height:16px"/>
+          <span>${h.icon} ${h.name}</span></label>`).join('')}</div>`:''}
+      <div class="flex gap-2 mt-2">
+        <button class="btn btn-ghost" onclick="closeModal('habit-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="Habits.saveChallenge()">Start 🔥</button>
+      </div>`;
+    window._challengeTasks=[];
+  },
+
+  addChallengeTask(){
+    const inp=document.getElementById('nc-task-input');
+    const val=inp?.value?.trim();if(!val) return;
+    window._challengeTasks=window._challengeTasks||[];
+    window._challengeTasks.push(val);inp.value='';
+    const list=document.getElementById('nc-tasks-list');
+    list.innerHTML=window._challengeTasks.map((t,i)=>`
+      <div style="display:flex;align-items:center;gap:6px;padding:4px 0;font-size:.85rem">
+        <span style="color:var(--forest)">✓</span><span style="flex:1">${t}</span>
+        <button onclick="Habits.removeChallengeTask(${i})" style="border:none;background:none;color:var(--text-muted);cursor:pointer;font-size:.9rem">✕</button>
+      </div>`).join('');
+  },
+
+  removeChallengeTask(i){window._challengeTasks.splice(i,1);this.addChallengeTask();document.getElementById('nc-task-input').value='';},
+
+  saveChallenge(){
+    const name=document.getElementById('nc-name')?.value?.trim();
+    const days=parseInt(document.getElementById('nc-days')?.value);
+    const desc=document.getElementById('nc-desc')?.value?.trim();
+    if(!name){App.toast('Please enter a challenge name');return;}
+    if(!days||days<1){App.toast('Please enter valid days');return;}
+    const habitIds=[...document.querySelectorAll('.chal-habit-check:checked')].map(e=>e.value);
+    const tasks=window._challengeTasks||[];
+    const challenges=DB.get('challenges',[]);
+    challenges.push({id:'c'+Date.now(),name,days,desc,tasks,habitIds,startDate:new Date().toISOString()});
+    DB.set('challenges',challenges);closeModal('habit-modal');this.render();
+    App.celebrate();App.toast(`🔥 "${name}" started! ${days} days of growth!`);
+  },
+
+  deleteChallenge(id){
+    if(!confirm('Remove this challenge?')) return;
+    DB.set('challenges',DB.get('challenges',[]).filter(c=>c.id!==id));this.renderChallenges();
+  }
+};
+
+/* ============================================================
+   GOALS
+   ============================================================ */
+const Goals = {
+  init(){this.render();},
+  render(){
+    const goals=DB.get('goals',[]);
+    const el=document.getElementById('goals-list');
+    if(!el) return;
+    if(!goals.length){
+      el.innerHTML=`<div class="card"><div class="card-body text-center text-muted" style="padding:24px">
+        <div style="font-size:2.5rem;margin-bottom:8px">🎯</div>
+        <p>No goals yet. Set your first goal below!</p></div></div>`;
+      return;
+    }
+    el.innerHTML=goals.map(g=>{
+      const steps=g.steps||[];
+      const doneSteps=steps.filter(s=>s.done).length;
+      const pct=steps.length?Math.round(doneSteps/steps.length*100):0;
+      return `<div class="card">
+        <div class="card-body">
+          <div class="goal-top">
+            <div class="goal-icon">${g.icon||'🎯'}</div>
+            <div class="goal-name">${g.name}</div>
+            ${g.deadline?`<div class="goal-deadline">📅 ${g.deadline}</div>`:''}
+            <button onclick="Goals.deleteGoal('${g.id}')" style="border:none;background:none;color:var(--text-muted);cursor:pointer">✕</button>
+          </div>
+          ${g.desc?`<div class="goal-desc">${g.desc}</div>`:''}
+          ${steps.length?`
+            <div class="mb-1 flex justify-between"><span class="text-sm text-muted">Progress</span><span class="text-sm text-forest">${pct}%</span></div>
+            <div class="progress-track mb-2"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div class="goal-steps">
+              ${steps.map((s,i)=>`<div class="goal-step" onclick="Goals.toggleStep('${g.id}',${i})">
+                <div class="goal-step-check ${s.done?'done':''}">${s.done?'✓':''}</div>
+                <span style="${s.done?'text-decoration:line-through;color:var(--text-muted)':''}">${s.text}</span>
+              </div>`).join('')}
+            </div>`:''}
+          <button class="btn btn-ghost btn-sm mt-2" onclick="Goals.addStep('${g.id}')">+ Add step</button>
+        </div>
+      </div>`;
+    }).join('');
+  },
+
+  showAdd(){
+    document.getElementById('generic-modal').classList.remove('hidden');
+    document.getElementById('generic-modal-body').innerHTML=`
+      <div class="modal-handle"></div>
+      <div class="modal-title">🎯 New Goal</div>
+      <div class="form-group"><label>Goal</label><input type="text" id="g-name" placeholder="e.g. Run a 5K"/></div>
+      <div class="form-group"><label>Icon</label><input type="text" id="g-icon" placeholder="🎯" maxlength="2"/></div>
+      <div class="form-group"><label>Description (optional)</label><input type="text" id="g-desc" placeholder="Why does this matter to you?"/></div>
+      <div class="form-group"><label>Target Date (optional)</label><input type="date" id="g-date"/></div>
+      <div class="flex gap-2 mt-2">
+        <button class="btn btn-ghost" onclick="closeModal('generic-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="Goals.save()">Add Goal 🎯</button>
+      </div>`;
+  },
+
+  save(){
+    const name=document.getElementById('g-name')?.value?.trim();
+    if(!name){App.toast('Please enter a goal name');return;}
+    const icon=document.getElementById('g-icon')?.value||'🎯';
+    const desc=document.getElementById('g-desc')?.value?.trim();
+    const deadline=document.getElementById('g-date')?.value;
+    const goals=DB.get('goals',[]);
+    goals.push({id:'g'+Date.now(),name,icon,desc,deadline,steps:[],createdAt:DB.todayKey()});
+    DB.set('goals',goals);closeModal('generic-modal');this.render();
+    App.toast(`🎯 "${name}" goal added!`);
+  },
+
+  addStep(goalId){
+    const text=prompt('Add a milestone step:');if(!text) return;
+    const goals=DB.get('goals',[]);
+    const g=goals.find(x=>x.id===goalId);
+    if(!g) return;
+    if(!g.steps) g.steps=[];
+    g.steps.push({text,done:false});
+    DB.set('goals',goals);this.render();
+  },
+
+  toggleStep(goalId,stepIdx){
+    const goals=DB.get('goals',[]);
+    const g=goals.find(x=>x.id===goalId);if(!g) return;
+    g.steps[stepIdx].done=!g.steps[stepIdx].done;
+    DB.set('goals',goals);this.render();
+    if(g.steps[stepIdx].done){App.toast('🌿 Step completed!');
+      if(g.steps.every(s=>s.done)){App.celebrate();App.toast(`🎉 Goal "${g.name}" COMPLETED!`);}}
+  },
+
+  deleteGoal(id){
+    if(!confirm('Remove this goal?')) return;
+    DB.set('goals',DB.get('goals',[]).filter(g=>g.id!==id));this.render();
+  }
+};
+
+/* ============================================================
+   CLEANING SCHEDULE
+   ============================================================ */
+const Cleaning = {
+  freq:'daily',
+  init(){this.render();},
+  switchFreq(freq,btn){
+    this.freq=freq;
+    document.querySelectorAll('#screen-cleaning .tab-btn').forEach(b=>b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    this.render();
+  },
+  render(){
+    const el=document.getElementById('cleaning-tasks');
+    if(!el) return;
+    const schedule=DB.get('cleaning',DEFAULT_CLEANING);
+    const tasks=schedule[this.freq]||[];
+    const todayKey=DB.todayKey();
+    const doneKey=`cleaning_done_${this.freq}_${todayKey}`;
+    const done=DB.get(doneKey,[]);
+    if(!tasks.length){
+      el.innerHTML=`<div class="card"><div class="card-body text-muted text-center">No tasks yet. Add some below! 🧹</div></div>`;
+      return;
+    }
+    // Group by area
+    const areas={};
+    tasks.forEach(t=>{ if(!areas[t.area]) areas[t.area]=[]; areas[t.area].push(t); });
+    el.innerHTML=Object.entries(areas).map(([area,atasks])=>`
+      <div class="cleaning-area">
+        <div class="cleaning-area-name">🏠 ${area}
+          <span class="cleaning-freq">${this.freq}</span>
+        </div>
+        <div class="card"><div class="card-body" style="padding:8px 14px">
+          ${atasks.map(t=>`
+            <div class="check-item ${done.includes(t.id)?'done':''}" onclick="Cleaning.toggleTask('${t.id}',event)">
+              <div class="check-box"></div>
+              <span class="check-label">${t.task}</span>
+              <button onclick="event.stopPropagation();Cleaning.deleteTask('${t.id}')" style="border:none;background:none;color:var(--text-muted);cursor:pointer;font-size:.8rem">✕</button>
+            </div>`).join('')}
+        </div></div>
+      </div>`).join('');
+  },
+
+  toggleTask(taskId,e){
+    const doneKey=`cleaning_done_${this.freq}_${DB.todayKey()}`;
+    const done=DB.get(doneKey,[]);
+    const idx=done.indexOf(taskId);
+    if(idx===-1){done.push(taskId);App.sparkle(e.clientX,e.clientY);App.toast('🧹 Task done!');}
+    else done.splice(idx,1);
+    DB.set(doneKey,done);this.render();
+  },
+
+  showAdd(){
+    document.getElementById('generic-modal').classList.remove('hidden');
+    document.getElementById('generic-modal-body').innerHTML=`
+      <div class="modal-handle"></div>
+      <div class="modal-title">🧹 Add Cleaning Task</div>
+      <div class="form-group"><label>Task Name</label><input type="text" id="ct-name" placeholder="e.g. Vacuum bedroom"/></div>
+      <div class="form-group"><label>Area / Room</label><input type="text" id="ct-area" placeholder="e.g. Bedroom"/></div>
+      <div class="form-group"><label>Frequency</label>
+        <select id="ct-freq">
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+          <option value="custom">Custom</option>
+        </select>
+      </div>
+      <div class="flex gap-2 mt-2">
+        <button class="btn btn-ghost" onclick="closeModal('generic-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="Cleaning.saveTask()">Add 🧹</button>
+      </div>`;
+  },
+
+  saveTask(){
+    const name=document.getElementById('ct-name')?.value?.trim();
+    const area=document.getElementById('ct-area')?.value?.trim()||'General';
+    const freq=document.getElementById('ct-freq')?.value||'daily';
+    if(!name){App.toast('Please enter a task name');return;}
+    const schedule=DB.get('cleaning',DEFAULT_CLEANING);
+    if(!schedule[freq]) schedule[freq]=[];
+    schedule[freq].push({id:'ct'+Date.now(),task:name,area,done:false});
+    DB.set('cleaning',schedule);closeModal('generic-modal');this.freq=freq;this.render();
+    App.toast(`🧹 "${name}" added!`);
+  },
+
+  deleteTask(id){
+    const schedule=DB.get('cleaning',DEFAULT_CLEANING);
+    Object.keys(schedule).forEach(freq=>{schedule[freq]=schedule[freq].filter(t=>t.id!==id);});
+    DB.set('cleaning',schedule);this.render();
+  }
+};
+
+/* ============================================================
+   HAIR TRACKER
+   ============================================================ */
+const Hair = {
+  activeTab:'log',
+  init(){this.render();},
+  switchTab(tab,btn){
+    this.activeTab=tab;
+    document.querySelectorAll('#screen-hair .tab-btn').forEach(b=>b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    this.render();
+  },
+  render(){
+    if(this.activeTab==='log') this.renderLog();
+    else if(this.activeTab==='history') this.renderHistory();
+    else if(this.activeTab==='goals') this.renderHairGoals();
+    else if(this.activeTab==='products') this.renderProducts();
+  },
+
+  renderLog(){
+    const el=document.getElementById('hair-content');
+    if(!el) return;
+    el.innerHTML=`
+      <div class="card">
+        <div class="card-header"><div class="card-title">💆 Hair Check-in</div></div>
+        <div class="card-body">
+          <div class="form-group"><label>Date</label><input type="date" id="hair-date" value="${DB.todayKey()}"/></div>
+          <div class="form-group"><label>Current Length (cm or inches)</label><input type="text" id="hair-length" placeholder="e.g. 18cm or 7in"/></div>
+          <div class="form-group"><label>Thickness</label>
+            <select id="hair-thickness">
+              <option value="">Select...</option>
+              <option>Very thin / shedding a lot</option>
+              <option>Thin</option>
+              <option>Normal</option>
+              <option>Thick</option>
+              <option>Very thick</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Moisture Level</label>
+            <select id="hair-moisture">
+              <option value="">Select...</option>
+              <option>Very dry</option>
+              <option>Dry</option>
+              <option>Balanced</option>
+              <option>Moisturised</option>
+              <option>Over-moisturised</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Scalp Massage Today?</label>
+            <select id="hair-massage">
+              <option value="">Select...</option>
+              <option>Yes — dry massage</option>
+              <option>Yes — with oil</option>
+              <option>No</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Products Used Today</label><input type="text" id="hair-products" placeholder="e.g. Shea butter, castor oil..."/></div>
+          <div class="form-group"><label>Hair Routine Done</label>
+            <select id="hair-routine">
+              <option value="">Select...</option>
+              <option>Full wash day</option>
+              <option>Co-wash</option>
+              <option>Moisturise & seal</option>
+              <option>Protective style</option>
+              <option>Rest day / left alone</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Notes / Observations</label><textarea id="hair-notes" placeholder="How does your hair feel? Any changes noticed?"></textarea></div>
+          <button class="btn btn-primary btn-full" onclick="Hair.saveLog()">Save Check-in 💚</button>
+        </div>
+      </div>
+      ${this.renderHairStats()}`;
+  },
+
+  renderHairStats(){
+    const logs=DB.get('hair_logs',[]);
+    if(!logs.length) return '';
+    const last=logs[logs.length-1];
+    const massageCount=logs.filter(l=>l.massage&&!l.massage.includes('No')).length;
+    return `<div class="card">
+      <div class="card-header"><div class="card-title">📊 Quick Stats</div></div>
+      <div class="card-body">
+        <div class="stats-row">
+          <div class="stat-mini"><div class="stat-icon">📏</div><div class="stat-value" style="font-size:.95rem">${last.length||'–'}</div><div class="stat-name">Last Length</div></div>
+          <div class="stat-mini"><div class="stat-icon">✋</div><div class="stat-value">${massageCount}</div><div class="stat-name">Massages</div></div>
+          <div class="stat-mini"><div class="stat-icon">📅</div><div class="stat-value">${logs.length}</div><div class="stat-name">Check-ins</div></div>
+        </div>
+      </div>
+    </div>`;
+  },
+
+  saveLog(){
+    const date=document.getElementById('hair-date')?.value||DB.todayKey();
+    const length=document.getElementById('hair-length')?.value?.trim();
+    const thickness=document.getElementById('hair-thickness')?.value;
+    const moisture=document.getElementById('hair-moisture')?.value;
+    const massage=document.getElementById('hair-massage')?.value;
+    const products=document.getElementById('hair-products')?.value?.trim();
+    const routine=document.getElementById('hair-routine')?.value;
+    const notes=document.getElementById('hair-notes')?.value?.trim();
+    const logs=DB.get('hair_logs',[]);
+    logs.push({date,length,thickness,moisture,massage,products,routine,notes,savedAt:new Date().toISOString()});
+    DB.set('hair_logs',logs);this.render();
+    App.toast('💆 Hair check-in saved!');App.sparkle(window.innerWidth/2,window.innerHeight/2);
+  },
+
+  renderHistory(){
+    const logs=DB.get('hair_logs',[]).reverse();
+    const el=document.getElementById('hair-content');
+    if(!el) return;
+    if(!logs.length){el.innerHTML=`<div class="card"><div class="card-body text-muted text-center" style="padding:24px">No entries yet. Log your first check-in! 💆</div></div>`;return;}
+    el.innerHTML=`<div class="card"><div class="card-body" style="padding:10px 14px">
+      ${logs.map(l=>`<div class="hair-entry">
+        <div class="hair-date">${l.date}</div>
+        <div class="hair-content">
+          ${l.length?`<span class="hair-field">📏 ${l.length}</span>`:''}
+          ${l.thickness?`<span class="hair-field">🔴 ${l.thickness}</span>`:''}
+          ${l.moisture?`<span class="hair-field">💧 ${l.moisture}</span>`:''}
+          ${l.massage&&!l.massage.includes('No')?`<span class="hair-field" style="background:var(--forest);color:white">✋ Massage</span>`:''}
+          ${l.routine?`<span class="hair-field">🌿 ${l.routine}</span>`:''}
+          ${l.products?`<div class="hair-note">Products: ${l.products}</div>`:''}
+          ${l.notes?`<div class="hair-note">${l.notes}</div>`:''}
+        </div>
+      </div>`).join('')}
+    </div></div>`;
+  },
+
+  renderHairGoals(){
+    const el=document.getElementById('hair-content');
+    if(!el) return;
+    const goals=DB.get('hair_goals',{});
+    el.innerHTML=`
+      <div class="card">
+        <div class="card-header"><div class="card-title">🌱 Hair Goals</div></div>
+        <div class="card-body">
+          <div class="form-group"><label>Goal Length</label><input type="text" id="hg-length" value="${goals.length||''}" placeholder="e.g. 30cm / shoulder length"/></div>
+          <div class="form-group"><label>Goal Thickness</label>
+            <select id="hg-thickness">
+              <option value="">Select goal...</option>
+              <option ${goals.thickness==='Normal'?'selected':''}>Normal</option>
+              <option ${goals.thickness==='Thick'?'selected':''}>Thick</option>
+              <option ${goals.thickness==='Very thick'?'selected':''}>Very thick</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Weekly Massage Goal (days/week)</label>
+            <input type="number" id="hg-massages" value="${goals.massages||3}" min="0" max="7"/>
+          </div>
+          <div class="form-group"><label>Wash Day Frequency</label>
+            <select id="hg-washday">
+              <option ${goals.washday==='Weekly'?'selected':''}>Weekly</option>
+              <option ${goals.washday==='Every 2 weeks'?'selected':''}>Every 2 weeks</option>
+              <option ${goals.washday==='Monthly'?'selected':''}>Monthly</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Personal Hair Goal / Note</label><textarea id="hg-note" placeholder="What does your dream hair look like?">${goals.note||''}</textarea></div>
+          <button class="btn btn-primary btn-full" onclick="Hair.saveGoals()">Save Goals 🌱</button>
+        </div>
+      </div>
+      ${this.renderGoalProgress(goals)}`;
+  },
+
+  renderGoalProgress(goals){
+    const logs=DB.get('hair_logs',[]);
+    if(!logs.length||!goals.length) return '';
+    const last=logs[logs.length-1];
+    return `<div class="card"><div class="card-body">
+      <div class="card-title mb-2">📊 Progress Towards Goals</div>
+      ${goals.length?`<div class="mb-1 flex justify-between"><span class="text-sm">Current: ${last.length||'–'}</span><span class="text-sm text-forest">Goal: ${goals.length}</span></div>`:''}
+      ${goals.massages?`<div class="mt-1 text-sm text-muted">Massage goal: ${goals.massages}x per week</div>`:''}
+      ${goals.note?`<div class="mt-2 prompt-card"><div class="prompt-text" style="font-size:.9rem">${goals.note}</div></div>`:''}
+    </div></div>`;
+  },
+
+  saveGoals(){
+    const goals={
+      length:document.getElementById('hg-length')?.value,
+      thickness:document.getElementById('hg-thickness')?.value,
+      massages:document.getElementById('hg-massages')?.value,
+      washday:document.getElementById('hg-washday')?.value,
+      note:document.getElementById('hg-note')?.value,
+    };
+    DB.set('hair_goals',goals);this.render();App.toast('🌱 Hair goals saved!');
+  },
+
+  renderProducts(){
+    const el=document.getElementById('hair-content');
+    if(!el) return;
+    const products=DB.get('hair_products',[]);
+    el.innerHTML=`
+      <div class="card">
+        <div class="card-header"><div class="card-title">🧴 My Products</div></div>
+        <div class="card-body">
+          <div style="display:flex;gap:8px;margin-bottom:14px">
+            <input type="text" id="prod-name" placeholder="Product name" style="flex:1"/>
+            <button class="btn btn-primary btn-sm" onclick="Hair.addProduct()">+Add</button>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="prod-cat">
+              <option>Shampoo</option><option>Conditioner</option><option>Deep conditioner</option>
+              <option>Leave-in</option><option>Oil</option><option>Butter</option>
+              <option>Styling</option><option>Scalp treatment</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Rating</label>
+            <select id="prod-rating">
+              <option>⭐⭐⭐⭐⭐ Love it</option><option>⭐⭐⭐⭐ Good</option>
+              <option>⭐⭐⭐ Ok</option><option>⭐⭐ Not great</option><option>⭐ Didn't work</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      ${products.length?`<div class="card"><div class="card-body" style="padding:10px 14px">
+        ${products.map((p,i)=>`<div class="habit-item">
+          <div class="habit-info">
+            <div class="habit-name">🧴 ${p.name}</div>
+            <div class="habit-meta">${p.cat} · ${p.rating}</div>
+          </div>
+          <button onclick="Hair.deleteProduct(${i})" style="border:none;background:none;color:var(--text-muted);cursor:pointer">✕</button>
+        </div>`).join('')}
+      </div></div>`:`<p class="text-muted text-center text-sm">No products logged yet 🧴</p>`}`;
+  },
+
+  addProduct(){
+    const name=document.getElementById('prod-name')?.value?.trim();
+    if(!name){App.toast('Enter product name');return;}
+    const cat=document.getElementById('prod-cat')?.value;
+    const rating=document.getElementById('prod-rating')?.value;
+    const products=DB.get('hair_products',[]);
+    products.push({name,cat,rating});DB.set('hair_products',products);this.renderProducts();
+    App.toast(`🧴 "${name}" added!`);
+  },
+
+  deleteProduct(i){
+    const products=DB.get('hair_products',[]);
+    products.splice(i,1);DB.set('hair_products',products);this.renderProducts();
+  }
+};
+
+/* ============================================================
+   BIBLE
+   ============================================================ */
+const Bible = {
+  activeTab:'books',
+  init(){this.render();},
+  render(){
+    if(this.activeTab==='books') this.renderBooks();
+    else if(this.activeTab==='plan') this.renderPlan();
+    else if(this.activeTab==='notes') this.renderNotes();
+    else if(this.activeTab==='saved') this.renderSaved();
+    this.updateOverallProgress();
+    // Update VOTD on bible screen
+    const v=getVerseOfDay();
+    const t=document.getElementById('votd-text-2'),r=document.getElementById('votd-ref-2');
+    if(t) t.textContent=v.text; if(r) r.textContent=v.ref;
+  },
+  renderBooks(){
+    const container=document.getElementById('bible-books-container');if(!container) return;
+    const progress=DB.get('bible_progress',{});
+    container.innerHTML=`
+      <div class="testament-title">📜 Old Testament</div>
+      <div class="books-grid">${BIBLE_BOOKS.old.map(b=>this.bookBtn(b,progress)).join('')}</div>
+      <div class="testament-title">✝️ New Testament</div>
+      <div class="books-grid">${BIBLE_BOOKS.new.map(b=>this.bookBtn(b,progress)).join('')}</div>`;
+  },
+  bookBtn(book,progress){
+    const done=progress[book.name]||[];
+    const cls=done.length===0?'':done.length===book.chapters?'complete':'started';
+    return `<button class="book-btn ${cls}" onclick="Bible.openBook('${book.name}')">${book.name}<span class="book-prog">${done.length}/${book.chapters}</span></button>`;
+  },
+  openBook(bookName){
+    const allBooks=[...BIBLE_BOOKS.old,...BIBLE_BOOKS.new];
+    const book=allBooks.find(b=>b.name===bookName);if(!book) return;
+    const progress=DB.get('bible_progress',{});
+    const done=progress[bookName]||[];
+    const modal=document.getElementById('bible-modal');
+    modal.classList.remove('hidden');
+    document.getElementById('bible-modal-body').innerHTML=`
+      <div class="modal-handle"></div>
+      <div class="modal-title">📖 ${bookName}</div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-height:260px;overflow-y:auto;margin-bottom:14px">
+        ${Array.from({length:book.chapters},(_,i)=>i+1).map(ch=>`
+          <button onclick="Bible.toggleChapter('${bookName}',${ch})" style="padding:7px 4px;border-radius:8px;border:1.5px solid var(--border);
+            background:${done.includes(ch)?'var(--forest)':'var(--surface2)'};color:${done.includes(ch)?'white':'var(--text-soft)'};
+            font-size:.78rem;cursor:pointer;font-weight:700;transition:all .2s">${ch}</button>`).join('')}
+      </div>
+      <div class="form-group"><label>Notes</label><textarea id="book-note" placeholder="Your thoughts...">${DB.get('bible_notes_'+bookName)||''}</textarea></div>
+      <div class="flex gap-2">
+        <button class="btn btn-ghost btn-sm" onclick="Bible.saveNote('${bookName}');closeModal('bible-modal')">Save & Close</button>
+        <button class="btn btn-primary btn-sm" onclick="Bible.markAll('${bookName}',${book.chapters})">Mark All ✓</button>
+      </div>`;
+  },
+  toggleChapter(bookName,ch){
+    const progress=DB.get('bible_progress',{});
+    const done=progress[bookName]||[];
+    const idx=done.indexOf(ch);
+    if(idx===-1) done.push(ch); else done.splice(idx,1);
+    progress[bookName]=done;DB.set('bible_progress',progress);
+    this.openBook(bookName);this.renderBooks();this.updateOverallProgress();
+    if(idx===-1) App.toast(`📖 ${bookName} ch.${ch} ✓`);
+  },
+  markAll(bookName,total){
+    const progress=DB.get('bible_progress',{});
+    progress[bookName]=Array.from({length:total},(_,i)=>i+1);
+    DB.set('bible_progress',progress);this.openBook(bookName);this.renderBooks();this.updateOverallProgress();
+    App.celebrate();App.toast(`🎉 ${bookName} completed!`);
+  },
+  saveNote(bookName){const note=document.getElementById('book-note')?.value;DB.set('bible_notes_'+bookName,note);App.toast('📝 Notes saved');},
+  getOverallProgress(){
+    const progress=DB.get('bible_progress',{});
+    const allBooks=[...BIBLE_BOOKS.old,...BIBLE_BOOKS.new];
+    let total=0,done=0;
+    allBooks.forEach(b=>{total+=b.chapters;done+=(progress[b.name]||[]).length;});
+    return Math.round(done/total*100);
+  },
+  updateOverallProgress(){
+    const pct=this.getOverallProgress();
+    const el=document.getElementById('bible-overall-pct');
+    const fill=document.getElementById('bible-progress-fill');
+    if(el) el.textContent=pct+'%';if(fill) fill.style.width=pct+'%';
+    const ring=document.getElementById('bible-ring-fill');
+    if(ring){const r=54,c=2*Math.PI*r;ring.style.strokeDasharray=c;ring.style.strokeDashoffset=c*(1-pct/100);}
+  },
+  renderNotes(){
+    const container=document.getElementById('bible-books-container');if(!container) return;
+    const allBooks=[...BIBLE_BOOKS.old,...BIBLE_BOOKS.new];
+    const noted=allBooks.filter(b=>DB.get('bible_notes_'+b.name));
+    container.innerHTML=noted.length===0?`<p class="text-muted text-center" style="padding:30px">No notes yet 📝</p>`
+      :noted.map(b=>`<div class="card mb-2"><div class="card-body">
+        <div style="font-weight:700;margin-bottom:6px">📖 ${b.name}</div>
+        <div class="text-sm text-soft" style="white-space:pre-wrap">${DB.get('bible_notes_'+b.name)}</div>
+        <button class="btn btn-ghost btn-sm mt-1" onclick="Bible.openBook('${b.name}')">Edit</button>
+      </div></div>`).join('');
+  },
+  renderSaved(){
+    const container=document.getElementById('bible-books-container');if(!container) return;
+    const saved=DB.get('saved_verses',[]);
+    container.innerHTML=`
+      <div class="form-group">
+        <label>Save a Verse</label>
+        <input type="text" id="fav-verse-text" placeholder="Verse text..."/>
+        <input type="text" id="fav-verse-ref" placeholder="Reference e.g. John 3:16" style="margin-top:8px"/>
+        <button class="btn btn-primary btn-sm mt-1" onclick="Bible.saveVerse()">Save 💚</button>
+      </div>
+      ${saved.map((v,i)=>`<div class="prompt-card">
+        <div class="prompt-category">${v.ref}</div>
+        <div class="prompt-text">${v.text}</div>
+        <button onclick="Bible.deleteVerse(${i})" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:.72rem;margin-top:6px">✕ Remove</button>
+      </div>`).join('')}`;
+  },
+  saveVerse(){
+    const text=document.getElementById('fav-verse-text')?.value?.trim();
+    const ref=document.getElementById('fav-verse-ref')?.value?.trim();
+    if(!text||!ref){App.toast('Enter verse text and reference');return;}
+    const saved=DB.get('saved_verses',[]);saved.unshift({text,ref});DB.set('saved_verses',saved);this.renderSaved();App.toast('💚 Verse saved!');
+  },
+  deleteVerse(i){const saved=DB.get('saved_verses',[]);saved.splice(i,1);DB.set('saved_verses',saved);this.renderSaved();},
+  renderPlan(){
+    const container=document.getElementById('bible-books-container');if(!container) return;
+    const plan=[
+      {day:1,reading:'Genesis 1-3'},{day:2,reading:'Genesis 4-11'},{day:3,reading:'Genesis 12-25'},
+      {day:4,reading:'Genesis 26-36'},{day:5,reading:'Genesis 37-50'},{day:6,reading:'Exodus 1-15'},
+      {day:7,reading:'Exodus 16-40'},{day:8,reading:'Leviticus 1-15'},{day:9,reading:'Numbers 1-20'},
+      {day:10,reading:'Numbers 21-36'},{day:11,reading:'Deuteronomy 1-17'},{day:12,reading:'Deuteronomy 18-34'},
+      {day:13,reading:'Joshua 1-24'},{day:14,reading:'Judges & Ruth'},{day:15,reading:'1 Samuel 1-15'},
+    ];
+    const done=DB.get('reading_plan_done',[]);
+    container.innerHTML=`<p class="text-sm text-muted mb-2">Mark days as you complete them:</p>
+      ${plan.map(p=>`<div class="plan-item">
+        <div class="plan-day ${done.includes(p.day)?'done':''}" onclick="Bible.togglePlanDay(${p.day})">${done.includes(p.day)?'✓':p.day}</div>
+        <span class="text-sm">📖 ${p.reading}</span>
+      </div>`).join('')}`;
+  },
+  togglePlanDay(day){
+    const done=DB.get('reading_plan_done',[]);
+    const idx=done.indexOf(day);
+    if(idx===-1){done.push(day);App.toast('📖 Reading marked!');}else done.splice(idx,1);
+    DB.set('reading_plan_done',done);this.renderPlan();
+  },
+  switchTab(tab){
+    this.activeTab=tab;
+    document.querySelectorAll('.bible-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+    this.render();
+  }
+};
+
+/* ============================================================
+   SLEEP
+   ============================================================ */
+const Sleep = {
+  init(){this.render();},
+  render(){this.renderLogForm();this.renderWeekChart();this.renderAverage();},
+  renderLogForm(){
+    const today=DB.todayKey();const log=DB.get('sleep_log',{});
+    const el=document.getElementById('sleep-log-form');if(!el) return;
+    el.innerHTML=`
+      <div class="form-group"><label>Hours Slept Last Night</label>
+        <input type="number" id="sleep-input" min="0" max="24" step="0.5" value="${log[today]||''}" placeholder="e.g. 7.5"/>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="Sleep.logSleep()">Log Sleep 😴</button>`;
+  },
+  logSleep(){
+    const val=parseFloat(document.getElementById('sleep-input')?.value);
+    if(isNaN(val)||val<0||val>24){App.toast('Please enter valid hours (0-24)');return;}
+    const log=DB.get('sleep_log',{});log[DB.todayKey()]=val;DB.set('sleep_log',log);
+    this.render();App.toast(`😴 ${val}h logged!`);Dashboard.renderStats();
+  },
+  renderWeekChart(){
+    const log=DB.get('sleep_log',{});const keys=DB.weekKeys();
+    const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const el=document.getElementById('sleep-chart');if(!el) return;
+    el.innerHTML=`<div class="sleep-grid">${keys.map(k=>{
+      const h=log[k]||0;const pct=Math.min(h/12*100,100);
+      const d=new Date(k+'T12:00:00');
+      return `<div class="sleep-bar-wrap">
+        <div class="sleep-hours-label">${h||'-'}</div>
+        <div class="sleep-bar-bg"><div class="sleep-bar-fill" style="height:${pct}%"></div></div>
+        <div class="sleep-day-label">${days[d.getDay()]}</div>
+      </div>`;
+    }).join('')}</div>`;
+  },
+  renderAverage(){
+    const log=DB.get('sleep_log',{});const vals=DB.weekKeys().map(k=>log[k]).filter(Boolean);
+    const avg=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1):'-';
+    const el=document.getElementById('sleep-avg');
+    if(el) el.innerHTML=`
+      <div class="stat-mini"><div class="stat-icon">😴</div><div class="stat-value">${avg}<span style="font-size:.7rem">h</span></div><div class="stat-name">Avg/night</div></div>
+      <div class="stat-mini"><div class="stat-icon">📅</div><div class="stat-value">${vals.length}</div><div class="stat-name">Logged</div></div>
+      <div class="stat-mini"><div class="stat-icon">${parseFloat(avg)>=7?'🌟':'💡'}</div><div class="stat-value" style="font-size:.85rem">${parseFloat(avg)>=8?'Great':parseFloat(avg)>=6?'Good':'Rest up'}</div><div class="stat-name">Status</div></div>`;
+  }
+};
+
+/* ============================================================
+   JOURNAL
+   ============================================================ */
+const Journal = {
+  init(){},
+  render(){
+    const el=document.getElementById('journal-prompts');if(!el) return;
+    el.innerHTML=[0,1,2].map(i=>{const p=getJournalPrompt(i);return `<div class="prompt-card"><div class="prompt-category">${p.cat}</div><div class="prompt-text">${p.text}</div></div>`;}).join('');
+  },
+  refreshPrompts(){
+    const el=document.getElementById('journal-prompts');if(!el) return;
+    el.style.opacity='0';el.style.transition='opacity .3s';
+    setTimeout(()=>{
+      const off=Math.floor(Math.random()*14);
+      el.innerHTML=[0,1,2].map(i=>{const p=JOURNAL_PROMPTS[(off+i)%JOURNAL_PROMPTS.length];return `<div class="prompt-card"><div class="prompt-category">${p.cat}</div><div class="prompt-text">${p.text}</div></div>`;}).join('');
+      el.style.opacity='1';
+    },300);
+  }
+};
+
+/* ============================================================
+   TIMERS
+   ============================================================ */
+const Timers = {
+  pomodoro:{time:25*60,running:false,mode:'work',interval:null},
+  breath:{step:0,interval:null},
+  bible:{time:20*60,running:false,interval:null},
+  custom:{time:0,running:false,interval:null,title:''},
+
+  init(){this.renderPomodoro();this.renderBibleTimer();this.renderSavedTimers();},
+
+  renderPomodoro(){
+    const el=document.getElementById('pomodoro-display');if(el) el.textContent=formatTime(this.pomodoro.time);
+    const ring=document.getElementById('pom-ring-fill');if(!ring) return;
+    const total=this.pomodoro.mode==='work'?25*60:5*60;
+    const pct=this.pomodoro.time/total;const r=80,c=2*Math.PI*r;
+    ring.style.strokeDasharray=c;ring.style.strokeDashoffset=c*(1-pct);
+  },
+  startPomodoro(){if(this.pomodoro.running) return;this.pomodoro.running=true;
+    this.pomodoro.interval=setInterval(()=>{this.pomodoro.time--;this.renderPomodoro();if(this.pomodoro.time<=0) this.pomodoroComplete();},1000);},
+  pausePomodoro(){clearInterval(this.pomodoro.interval);this.pomodoro.running=false;},
+  resetPomodoro(){this.pausePomodoro();this.pomodoro.mode='work';this.pomodoro.time=25*60;this.renderPomodoro();document.getElementById('pom-label').textContent='Focus Time';},
+  pomodoroComplete(){
+    this.pausePomodoro();
+    if(this.pomodoro.mode==='work'){App.celebrate();App.toast('🌿 Focus session complete! Take a break.');this.pomodoro.mode='break';this.pomodoro.time=5*60;document.getElementById('pom-label').textContent='Break Time 🍃';}
+    else{App.toast('☕ Break done!');this.pomodoro.mode='work';this.pomodoro.time=25*60;document.getElementById('pom-label').textContent='Focus Time';}
+    this.renderPomodoro();
+  },
+
+  breathPhases:[
+    {name:'Inhale',dur:4000,cls:'inhale',instruction:'Breathe in slowly...'},
+    {name:'Hold',dur:4000,cls:'hold',instruction:'Hold gently...'},
+    {name:'Exhale',dur:6000,cls:'exhale',instruction:'Breathe out slowly...'},
+    {name:'Rest',dur:2000,cls:'',instruction:'Rest...'},
+  ],
+  startBreathing(){if(this.breath.interval) return;this.breathCycle();},
+  breathCycle(){
+    const phase=this.breathPhases[this.breath.step%this.breathPhases.length];
+    const circle=document.getElementById('breath-circle');const label=document.getElementById('breath-label');
+    if(circle){circle.className='breath-circle '+phase.cls;circle.textContent=phase.name;}
+    if(label) label.textContent=phase.instruction;
+    this.breath.step++;
+    this.breath.interval=setTimeout(()=>{this.breath.interval=null;this.breathCycle();},phase.dur);
+  },
+  stopBreathing(){
+    if(this.breath.interval){clearTimeout(this.breath.interval);this.breath.interval=null;}
+    const c=document.getElementById('breath-circle');const l=document.getElementById('breath-label');
+    if(c){c.className='breath-circle';c.textContent='Ready';}if(l) l.textContent='Press Start to begin';
+    this.breath.step=0;
+  },
+
+  renderBibleTimer(){const el=document.getElementById('bible-timer-display');if(el) el.textContent=formatTime(this.bible.time);},
+  startBibleTimer(){if(this.bible.running) return;this.bible.running=true;
+    this.bible.interval=setInterval(()=>{this.bible.time--;this.renderBibleTimer();if(this.bible.time<=0) this.bibleTimerComplete();},1000);},
+  pauseBibleTimer(){clearInterval(this.bible.interval);this.bible.running=false;},
+  resetBibleTimer(){this.pauseBibleTimer();this.bible.time=20*60;this.renderBibleTimer();},
+  bibleTimerComplete(){this.pauseBibleTimer();App.celebrate();App.toast('📖 Bible study complete! 🌿');},
+  setBibleDuration(mins){this.pauseBibleTimer();this.bible.time=mins*60;this.renderBibleTimer();},
+
+  setupCustom(){
+    const title=document.getElementById('custom-timer-title')?.value?.trim()||'Custom Timer';
+    const mins=parseInt(document.getElementById('custom-timer-mins')?.value)||10;
+    this.custom.time=mins*60;this.custom.title=title;this.custom.running=false;
+    clearInterval(this.custom.interval);
+    document.getElementById('custom-timer-display').classList.remove('hidden');
+    document.getElementById('custom-timer-name').textContent=title;
+    document.getElementById('custom-display').textContent=formatTime(this.custom.time);
+    // Save as named timer
+    const saved=DB.get('saved_timers',[]);
+    if(!saved.find(t=>t.title===title&&t.mins===mins)){
+      saved.push({title,mins,id:'t'+Date.now()});if(saved.length>10) saved.shift();
+      DB.set('saved_timers',saved);this.renderSavedTimers();
+    }
+  },
+  startCustom(){if(this.custom.running) return;this.custom.running=true;
+    this.custom.interval=setInterval(()=>{
+      this.custom.time--;document.getElementById('custom-display').textContent=formatTime(this.custom.time);
+      if(this.custom.time<=0){this.pauseCustom();App.celebrate();App.toast(`✅ "${this.custom.title}" complete!`);}
+    },1000);},
+  pauseCustom(){clearInterval(this.custom.interval);this.custom.running=false;},
+  resetCustom(){this.pauseCustom();const mins=parseInt(document.getElementById('custom-timer-mins')?.value)||10;this.custom.time=mins*60;document.getElementById('custom-display').textContent=formatTime(this.custom.time);},
+  loadSavedTimer(title,mins){
+    document.getElementById('custom-timer-title').value=title;
+    document.getElementById('custom-timer-mins').value=mins;
+    this.setupCustom();
+  },
+  renderSavedTimers(){
+    const saved=DB.get('saved_timers',[]);
+    const el=document.getElementById('saved-timers-list');if(!el) return;
+    if(!saved.length) return;
+    el.innerHTML=`<div class="text-sm text-muted mb-1" style="font-weight:700;text-transform:uppercase;letter-spacing:.06em">Recent Timers</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        ${saved.map(t=>`<button class="btn btn-ghost btn-sm" onclick="Timers.loadSavedTimer('${t.title}',${t.mins})">${t.title} (${t.mins}m)</button>`).join('')}
+      </div>`;
+  }
+};
+
+/* ============================================================
+   SELF-CARE TOGGLES
+   ============================================================ */
+function renderSelfCareToggles(){
+  const el=document.getElementById('self-care-toggles');if(!el) return;
+  const reminders=DB.get('self_care_reminders',{});
+  el.innerHTML=`<p class="text-sm text-muted mb-2">Gentle in-app nudges throughout your day:</p>`+
+    SELF_CARE_REMINDERS.map(r=>`
+      <div class="flex items-center justify-between" style="padding:8px 0;border-bottom:1px solid var(--border)">
+        <span class="text-sm">${r.icon} ${r.label} <span class="text-muted">(every ${r.interval}min)</span></span>
+        <input type="checkbox" ${reminders[r.id]?'checked':''} onchange="App.toggleReminder('${r.id}',this.checked)"
+          style="accent-color:var(--forest);width:18px;height:18px;cursor:pointer">
+      </div>`).join('');
+}
+
+/* ============================================================
+   WEEKLY REFLECTION
+   ============================================================ */
+function renderWeeklyReflection(){
+  const el=document.getElementById('weekly-reflection');if(!el) return;
+  const habits=DB.get('habits',[]);const weekKeys=DB.weekKeys();
+  let done=0;habits.forEach(h=>{const log=DB.get('habit_done_'+h.id,{});weekKeys.forEach(k=>{if(log[k]) done++;});});
+  const total=habits.length*7;const pct=total>0?Math.round(done/total*100):0;
+  const bpct=Bible.getOverallProgress();
+  const sleepLog=DB.get('sleep_log',{});const sleepVals=weekKeys.map(k=>sleepLog[k]).filter(Boolean);
+  const avgSleep=sleepVals.length?(sleepVals.reduce((a,b)=>a+b,0)/sleepVals.length).toFixed(1):'-';
+  el.innerHTML=`<div class="card"><div class="card-body">
+    <div class="mb-1 flex justify-between"><span class="text-sm">Habits this week</span><span class="text-sm text-forest">${pct}%</span></div>
+    <div class="progress-track mb-2"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="mb-1 flex justify-between"><span class="text-sm">Bible reading overall</span><span class="text-sm text-forest">${bpct}%</span></div>
+    <div class="progress-track mb-2"><div class="progress-fill" style="width:${bpct}%"></div></div>
+    <div class="flex justify-between"><span class="text-sm">Average sleep</span><span class="text-sm text-forest">${avgSleep}h</span></div>
+  </div></div>`;
+}
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+function showSettings(){
+  const modal=document.getElementById('settings-modal');
+  modal.classList.remove('hidden');
+  const user=Auth.getUser(CURRENT_USER_ID);
+  document.getElementById('settings-modal-body').innerHTML=`
+    <div class="modal-handle"></div>
+    <div class="modal-title">⚙️ Settings</div>
+
+    <div class="section-head"><h2 style="font-size:1rem">Profile</h2><div class="divider"></div></div>
+    <div class="form-group"><label>Display Name</label>
+      <input type="text" id="set-name" value="${user?.name||''}" placeholder="Your name"/>
+    </div>
+    <div class="form-group"><label>Change PIN</label>
+      <input type="number" id="set-pin" placeholder="Enter new 4-digit PIN (blank to remove)" min="1000" max="9999"/>
+    </div>
+    <button class="btn btn-ghost btn-sm mb-2" onclick="saveProfileSettings()">Save Profile</button>
+
+    <div class="section-head mt-2"><h2 style="font-size:1rem">Self-Care Reminders</h2><div class="divider"></div></div>
+    ${SELF_CARE_REMINDERS.map(r=>{const en=DB.get('self_care_reminders',{})[r.id];return `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
+        <div>
+          <div style="font-weight:700;font-size:.88rem">${r.icon} ${r.label}</div>
+          <div class="text-sm text-muted">Every ${r.interval} minutes</div>
+        </div>
+        <input type="checkbox" ${en?'checked':''} onchange="App.toggleReminder('${r.id}',this.checked)"
+          style="accent-color:var(--forest);width:20px;height:20px;cursor:pointer">
+      </div>`}).join('')}
+
+    <div class="section-head mt-2"><h2 style="font-size:1rem">Display</h2><div class="divider"></div></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0">
+      <span style="font-weight:700;font-size:.88rem">🌙 Night Mode</span>
+      <button class="btn btn-ghost btn-sm" onclick="App.toggleNightMode()">Toggle</button>
+    </div>
+
+    <div class="section-head mt-2"><h2 style="font-size:1rem">Sync Status</h2><div class="divider"></div></div>
+    <div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)">
+      <div style="width:10px;height:10px;border-radius:50%;background:${FIREBASE_READY?'#4a7c59':'#c9a84c'};flex-shrink:0"></div>
+      <div>
+        <div style="font-weight:700;font-size:.88rem">${window.FIREBASE_READY?'☁️ Cloud Sync Active':'💾 Offline Mode (localStorage)'}</div>
+        <div class="text-sm text-muted">${window.FIREBASE_READY?'Your data syncs across all devices':'Add Firebase config to enable cloud sync'}</div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-full mt-3" onclick="closeModal('settings-modal')">Done ✓</button>
+  `;
+}
+
+function saveProfileSettings(){
+  const name=document.getElementById('set-name')?.value?.trim();
+  const pin=document.getElementById('set-pin')?.value;
+  const updates={};
+  if(name) updates.name=name;
+  if(pin&&pin.length===4) updates.pin=pin;
+  else if(pin==='') updates.pin=null;
+  Auth.updateUser(CURRENT_USER_ID,updates);
+  const user=Auth.getUser(CURRENT_USER_ID);
+  document.getElementById('topbar-username').textContent=user?.name?.split(' ')[0]||'Me';
+  App.toast('✓ Profile updated!');
+}
+
+/* ============================================================
+   TIMER TAB SWITCHER
+   ============================================================ */
+function switchTimerTab(tab,btn){
+  ['pomodoro','breath','custom','study'].forEach(t=>{
+    const el=document.getElementById('timer-tab-'+t);if(el) el.classList.toggle('hidden',t!==tab);
+  });
+  document.querySelectorAll('#screen-timers .tab-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  if(tab==='custom') Timers.renderSavedTimers();
+}
+
+/* ============================================================
+   PWA + INIT
+   ============================================================ */
+if('serviceWorker' in navigator){
+  // Inline service worker via blob
+  const swCode=`
+const CACHE='sanctuary-v2';
+const urls=['./'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(urls)));self.skipWaiting();});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
+self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});`;
+  const blob=new Blob([swCode],{type:'application/javascript'});
+  const swURL=URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swURL).catch(()=>{});
+}
+
+// Manifest injection
+const manifest={name:"The Sanctuary",short_name:"Sanctuary",start_url:"./",display:"standalone",
+  background_color:"#f0f4f0",theme_color:"#4a7c59",orientation:"portrait-primary",
+  icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Crect width='192' height='192' rx='42' fill='%234a7c59'/%3E%3Ctext x='96' y='130' text-anchor='middle' font-size='100'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E",sizes:"192x192",type:"image/svg+xml",purpose:"any maskable"}]};
+const mLink=document.createElement('link');mLink.rel='manifest';
+mLink.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(manifest));
+document.head.appendChild(mLink);
+
+// ── BOOT ────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', async () => {
+
+  // 1. Start Firebase — SDKs are loaded synchronously above this script
+  //    so firebase global is guaranteed available here.
+  initFirebase();
+  // Small safety delay for slower Android devices before auth state check
+  await new Promise(r => setTimeout(r, 100));
+
+  // 1b. Update status bar
+  const statusBar = document.getElementById('firebase-status-bar');
+  const statusMsg = document.getElementById('firebase-status-msg');
+  if (statusBar && statusMsg) {
+    if (window.FIREBASE_READY) {
+      statusBar.querySelector('span').style.background = 'var(--forest)';
+      statusMsg.textContent = '☁️ Cloud sync active';
+      setTimeout(() => { statusBar.style.display = 'none'; }, 2000);
+    } else {
+      statusBar.querySelector('span').style.background = 'var(--gold)';
+      statusMsg.textContent = '💾 Offline mode — data saved locally';
+    }
+  }
+
+  // 2. Spawn background leaves
+  const spawnLeaves = () => {
+    const bg=document.getElementById('leaves-bg'); if(!bg) return;
+    const em=['🍃','🌿','🍀','🌱'];
+    const spawn=()=>{
+      const l=document.createElement('div'); l.className='leaf-float';
+      l.textContent=em[Math.floor(Math.random()*em.length)];
+      l.style.cssText=`left:${Math.random()*100}%;animation-duration:${15+Math.random()*20}s;animation-delay:${Math.random()*5}s;`;
+      bg.appendChild(l); setTimeout(()=>l.remove(),40000);
+    };
+    for(let i=0;i<6;i++) spawn(); setInterval(spawn,4000);
+  };
+  spawnLeaves();
+
+  // 3. If Firebase is ready, listen for Firebase Auth state changes
+  //    This handles "already signed in" across browser sessions
+  if (window.FIREBASE_READY) {
+    window._fb.onAuthStateChanged(async (fbUser) => {
+      if (fbUser && !CURRENT_USER_ID) {
+        // Firebase says this device is still signed in
+        // Find the matching local user record
+        const users = Auth.getUsers();
+        const localUser = users.find(u => u.firebaseUid === fbUser.uid || u.email === fbUser.email);
+        if (localUser) {
+          CURRENT_USER_ID = localUser.id;
+          Auth.rememberUser(localUser.id);
+          await FireStore.syncDown(fbUser.uid);
+          FireStore.listenForUpdates(fbUser.uid);
+          if (localUser.pin) { showPinScreen(localUser); }
+          else { App.launch(); }
+          return;
+        }
+      }
+      // Fall back to remembered user in localStorage
+      bootFromLocalStorage();
+    });
+  } else {
+    // Firebase not available — use localStorage only
+    bootFromLocalStorage();
+  }
+});
+
+function bootFromLocalStorage() {
+  const remembered = Auth.getRememberedUser();
+  if (remembered && Auth.getUser(remembered)) {
+    CURRENT_USER_ID = remembered;
+    const user = Auth.getUser(remembered);
+    if (user.pin) { showPinScreen(user); }
+    else { App.launch(); }
+  } else {
+    showUserSelect();
+  }
+}
+</script>
+<!-- ================================================================
+     END OF THE SANCTUARY APP
+     Created by: Emma-Lee Hendricks © 2025
+     All rights reserved. Original concept, design & code.
+     Unauthorised copying or redistribution is prohibited.
+     ================================================================ -->
+</body>
+</html>
